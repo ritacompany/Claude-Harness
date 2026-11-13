@@ -26,6 +26,14 @@ const cases = [
   ["asked earlier in the chat", [user("remind me tomorrow"), said("Set." + F), user("thanks"), said("Ok." + F, ["CronCreate"])], null],
   ["only the last reply counts", [user("hi"), said("Working — on it"), said("Done." + F)], null],
   ["only this turn counts", [user("a"), said("old — reply" + F), user("b"), said("New." + F)], null],
+  ["localhost link in bold (the 13 Nov reply)", [user("hi"), said("Open **http://localhost:8765/dev/framework-carousel/** and scroll to Start of week." + F)], "local-link"],
+  ["bare localhost address", [user("hi"), said("The tool is at localhost:4318/dev/week-carousel/." + F)], "local-link"],
+  ["localhost in inline code", [user("hi"), said("Open `http://127.0.0.1:4318` to see it." + F)], "local-link"],
+  ["localhost in a markdown link", [user("hi"), said("See [the preview](http://localhost:4185/site/x.html)." + F)], "local-link"],
+  ["wifi address for the phone", [user("hi"), said("On your phone open http://192.168.1.20:4318/." + F)], "local-link"],
+  ["artifact link is fine", [user("hi"), said("Here it is: [Carousel](https://claude.ai/artifact/EKDrzNRQTXVAq5fWr8mc97)." + F)], null],
+  ["localhost in a command block is fine", [user("hi"), said("Run:\n```bash\ncurl -s http://localhost:4318/health\n```" + F)], null],
+  ["the word localhost alone in prose is fine", [user("hi"), said("Previews never go out as localhost links." + F)], null],
 ];
 let wrong = 0;
 for (const [name, rows, want] of cases) {

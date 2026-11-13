@@ -4,6 +4,7 @@
 //   3. The reply ends with the footer: a last line "[skills: <names or none>]".
 //   4. Nothing runs unasked: a scheduled task, reminder, timer or PR watch started this turn
 //      needs his own words asking for one somewhere in the chat.
+//   5. No local address (localhost and the like) for him to open outside Claude.
 // Code, inline code, links and quoted lines are not read for rules 1 and 2.
 // It blocks at most 3 times in a row for the same chat, then lets the turn end and says so, so
 // it can never wedge a session. A transcript it cannot read passes, with a note on stderr.
@@ -88,6 +89,19 @@ const SCHEDULE = /^(CronCreate|ScheduleWakeup|PushNotification|mcp__.*__(send_la
 const started = [...new Set(tools.filter(t => SCHEDULE.test(t)))];
 if (started.length && !/\b(schedul\w*|remind\w*|timer|check[- ]?in|every \w+|loop|watch\w*|monitor\w*|subscrib\w*|babysit\w*|notify|ping me)\b/i.test(everTyped))
   found.push(["unasked", "a scheduled task, reminder or PR watch was started (" + started.join(", ") + ") and he never asked for one in this chat. Undo it, then say so in one line", []]);
+// 5. A local address sends him to another browser and stops working when its server does. It counts
+//    when it carries a scheme or a port; the bare word in a sentence does not. Fenced code blocks are
+//    commands he runs, not pages he opens, so they are not read.
+const unfenced = [];
+let inFence = false;
+for (const raw of reply.split("\n")) {
+  if (/^\s*```/.test(raw)) { inFence = !inFence; continue; }
+  if (!inFence) unfenced.push(raw);
+}
+const HOST = "(?:localhost|127\\.0\\.0\\.1|0\\.0\\.0\\.0|\\[::1\\]|192\\.168\\.\\d{1,3}\\.\\d{1,3}|10\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}|[\\w-]+\\.local)";
+const LOCAL = new RegExp("\\bhttps?://" + HOST + "|\\b" + HOST + ":\\d{2,5}\\b", "i");
+const local = unfenced.filter(l => LOCAL.test(l)).slice(0, 3);
+if (local.length) found.push(["local-link", "a local address he would have to open outside Claude, and it stops working when its server does. Put the page in front of him inside Claude: publish it as an Artifact and give the claude.ai link, or open it in the Browser pane (preview_start) and show the pane. Take the address out of the reply", local]);
 
 const counter = path.join(stateDir, "turn-check-" + session + ".count");
 if (!found.length) { try { fs.rmSync(counter, { force: true }); } catch {} log("passed"); process.exit(0); }
