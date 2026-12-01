@@ -5,12 +5,12 @@ description: Chadwick's researched library of design craft (rules, techniques, t
 
 # Taste
 
-The library lives in the private repo ritacompany/design-library at `taste/` (moved from this
+The library lives in the private repo ritacompany/swipe at `taste/` (moved from this
 harness on 1 Dec 2026). Find it in this order:
 
-1. `~/Code/design-library/taste` on a computer.
-2. In a cloud session, `/home/user/design-library/taste`; if the repo is not there, attach
-   `ritacompany/design-library` with add_repo (push access when writing, read access otherwise)
+1. `~/Code/swipe/taste` on a computer.
+2. In a cloud session, `/home/user/swipe/taste`; if the repo is not there, attach
+   `ritacompany/swipe` with add_repo (push access when writing, read access otherwise)
    and clone it.
 
 Capturing posts from his Instagram Saved collections follows that repo's `CAPTURE.md` and needs a
@@ -36,7 +36,7 @@ that is already an entry is not added again; say which entry has it. Do not rese
 turn unless he asks.
 
 **Landing it.** Every change to the library (a capture, a verdict, new entries) is committed in
-ritacompany/design-library and merged into main the same turn, after `node taste/check.mjs` passes,
+ritacompany/swipe and merged into main the same turn, after `node taste/check.mjs` passes,
 because other sessions read the library from main and a change left on a branch is lost to them.
 He never has to merge anything here.
 

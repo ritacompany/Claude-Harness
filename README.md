@@ -14,7 +14,7 @@ checks, replay set and product facts in its own repo).
 | `skills/humanizer` | Strips the signs of AI writing from copy (MIT) |
 | `skills/resource-sourcing` | Searches for an existing skill, plugin or tool before anything is built |
 | `skills/tool-defaults` | My standing defaults for every tool, board, canvas, editor, prototype, dashboard, deck or page built for me, written from 2,190 of my own quotes, with one short file per tool type and `scripts/tool-check.mjs`, which loads a page at five widths and fails on sideways scroll, a sidebar that cannot collapse, inner scroll boxes, tiny text, a light page, unsaved controls, dashes and missing titles |
-| `skills/taste` | The taste skill. The library itself (researched design rules, techniques, terms and textures with my verdicts) lives in the private ritacompany/design-library, with the Instagram capture route and the layouts workstream |
+| `skills/taste` | The taste skill. The library itself (researched design rules, techniques, terms and textures with my verdicts) lives in the private ritacompany/swipe, with the Instagram capture route and the layouts workstream |
 | `skills/tidy` | Reports duplicate, drifted and dead rules and overlapping skills without changing anything, then applies only the fixes I approve |
 | `retired.md`, `tidy-keep.txt` | Where removed rules wait two weeks before deletion, and the restatements kept on purpose |
 | `scripts/skill-zip.sh` | Zips skills as whole folders (tests left out) for upload to claude.ai: one by name, or all with no name |
