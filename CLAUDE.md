@@ -81,7 +81,8 @@ deck or a doc, run the humanizer skill's full pass on it (draft, audit, final), 
 - The skills this file names that live in this harness repo (tool-defaults, taste, tidy) are read
   from `skills/<name>/SKILL.md` in the repo whenever the skill is not loaded in the session (attach
   ritacompany/claude-harness read only if it is not here). Design craft I send to keep (a reel, a tip
-  list, a screenshot, a link, "add to taste") and "research the taste inbox" follow the taste skill.
+  list, a screenshot, a link, "add to taste") and "research the taste inbox" follow the taste skill;
+  the library and Instagram capture live in ritacompany/design-library.
 - When something unexpected happens, protect my work and yours (duplicate or set aside, never
   overwrite or restart), carry on and tell me in one line at the end.
 - Nothing runs unasked: no scheduled check ins, reminders, timers or PR watching unless I ask in
