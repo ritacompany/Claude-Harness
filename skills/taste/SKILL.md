@@ -41,8 +41,9 @@ because other sessions read the library from main and a change left on a branch 
 He never has to merge anything here.
 
 **Research.** When he asks to research the inbox, follow the research standard in README.md:
-three or more opened sources per entry, all sections filled, verify-claims before the row enters
-INDEX.md. Use the main model for writing entries; Haiku or Sonnet only for quote checks.
+three or more opened sources per entry, all sections filled, then the verify-claims skill (its
+claim-verifier agent never sees the entry) before the row enters INDEX.md. The entry records the
+result in its `claims checked` header line, and `taste/check.mjs` fails an entry without one. Use the main model for writing entries; Haiku or Sonnet only for quote checks.
 
 **Verdict.** When he rules on a move in any chat, write his words and the date into the entry's
 His take and the INDEX.md row.

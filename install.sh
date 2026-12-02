@@ -6,6 +6,7 @@
 #   1. links this repo in as claude-harness
 #   2. links CLAUDE.md; a CLAUDE.md of your own is moved aside to CLAUDE.md.before-harness first
 #   3. links each skill in skills/ unless a skill of that name is already there (then it says so)
+#      and each agent in agents/ the same way
 #   4. adds the usage guard hooks and status line to settings.json, after a backup
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -30,6 +31,18 @@ for d in "$here"/skills/*/; do
     ln -sfn "${d%/}" "$target"; echo "linked skill: $name"
   else
     echo "skipped skill: $name (a skill of that name is already in $home/skills)"
+  fi
+done
+
+mkdir -p "$home/agents"
+for f in "$here"/agents/*.md; do
+  [ -e "$f" ] || continue
+  name="$(basename "$f")"
+  target="$home/agents/$name"
+  if [ -L "$target" ] || [ ! -e "$target" ]; then
+    ln -sfn "$f" "$target"; echo "linked agent: ${name%.md}"
+  else
+    echo "skipped agent: ${name%.md} (an agent of that name is already in $home/agents)"
   fi
 done
 
