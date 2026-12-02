@@ -9,7 +9,7 @@ taste library before an entry counts as researched.
   EVIDENCE: tests/run.sh "the claim verifier agent is linked" pass, HARNESS TESTS OK
 - [x] G3: taste/check.mjs fails an entry without a claims checked line (negative control run)
   EVIDENCE: removing the line from alpha-borders printed "has no claims checked line"; restored, passed
-- [ ] G4: a real run of the checker on an entry with no check on record returns a report
-  EVIDENCE: pending
-- [ ] G5: both repos committed and pushed
-  EVIDENCE: pending
+- [x] G4: a real run of the checker on an entry with no check on record returns a report
+  EVIDENCE: concentric-radius 12 claims PASS (fallback route), multiply-blending 11 claims PASS (claim-verifier by name); fixes applied in swipe
+- [x] G5: both repos committed and pushed
+  EVIDENCE: swipe and claude-harness show main...origin/main with nothing ahead, 2 Dec 2026
