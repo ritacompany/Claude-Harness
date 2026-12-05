@@ -53,7 +53,7 @@ Then name the project's workstreams in `.claude/harness/workstreams.json`:
 ] }
 ```
 
-`examples/portfolio.json` is a drafted config for the portfolio. Commit both. The kit works from the
+`examples/portfolio.json` is a drafted config for the portfolio. Words a project already keeps verbatim can be filed in with `node .claude/harness/bin/seed.mjs <workstream> <file>...`. Commit both. The kit works from the
 next new chat in that project: Claude Code reads hooks when a chat starts, so a chat that was
 already open keeps the hooks it started with.
 

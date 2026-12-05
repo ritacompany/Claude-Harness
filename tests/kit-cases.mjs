@@ -115,6 +115,13 @@ check("and goes through once it does", follow("Apply this to essays/intro.md: " 
 check("a brief that owns nothing, with a reason, goes through", brief("Owns: none (look up the node version)\nWhat node version is installed?").status === 0);
 check("a brief about nothing in a workstream, from a chat not in one, goes through", brief("What is 2 + 2?", "sess-ccccccc").status === 0);
 
+// Seeding from words the project already keeps verbatim.
+fs.writeFileSync(path.join(t, "docs/his-messages.md"), "# His messages\n\nIntro line.\n\n## 2026-12-03 01:12 UTC\n\nThe essay opens on the reader, not on me.\n\n## 2026-12-03 01:17 UTC\n\nKeep the tense plain.\n");
+const seed = () => spawnSync("node", [path.join(t, ".claude/harness/bin/seed.mjs"), "essay", "docs/his-messages.md"], { encoding: "utf8", env });
+const sd1 = seed(), sd2 = seed();
+check("seeding files each section as one entry", /SEEDED 2/.test(sd1.stdout) && essayWords().includes("The essay opens on the reader, not on me.") && essayWords().includes("## 2026-12-03T01:12 session seed:his-messages"));
+check("seeding twice adds nothing", /SEEDED 0/.test(sd2.stdout));
+
 // It cannot trap a chat.
 const S3 = "sess-ddddddd";
 const tr3 = path.join(t, "empty.jsonl"); fs.writeFileSync(tr3, "");
