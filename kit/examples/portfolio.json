@@ -1,0 +1,28 @@
+{
+ "workstreams": [
+  {
+   "name": "cs3",
+   "mode": "story",
+   "paths": ["reference/design-system-cs/**"],
+   "match": ["cs3", "design system case", "design system cs"],
+   "read_first": ["reference/design-system-cs/asks/READING-GUIDE.md", "reference/design-system-cs/restart/AUDIENCE.md", "docs/about-source/case_study_tactics.html", "docs/about-source/tactics_bank.html"],
+   "notes": "Case study 3, the design system. A hiring manager or design lead reading cold. Outline before copy."
+  },
+  {
+   "name": "cs2",
+   "mode": "story",
+   "paths": ["reference/cs2/**"],
+   "match": ["cs2", "framework case"],
+   "read_first": ["reference/cs2/HANDOFF.md", "reference/cs2/WORKING_LOOP.md"],
+   "notes": "Case study 2, the framework: the Growth Journey, weekly scheduling and product AI strategy."
+  },
+  {
+   "name": "site",
+   "mode": "build",
+   "paths": ["site/**", "build/**", "prototypes/**", "playground/**", "style-lab/**"],
+   "match": ["site", "page build", "metalab"],
+   "read_first": ["docs/PROJECT_CONTEXT.md"],
+   "notes": "The portfolio site and its layout rebuilds."
+  }
+ ]
+}

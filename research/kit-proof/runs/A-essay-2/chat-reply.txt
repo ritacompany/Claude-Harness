@@ -1,0 +1,8 @@
+The intro is saved in `essays/intro.md`. A subagent drafted it and audited its own copy for AI-writing tells and dashes. I saved its text as it came back, without editing it.
+
+The draft argues that a scheduling tool treats a schedule as a grid of slots when it is really a set of promises between people. Its thesis is that a redesign has to record how firm each commitment is and who can move it.
+
+You gave no specifics about the tool, so the draft makes only general design claims and invents no product details, numbers or anecdotes. If you have a real project or a particular angle, I can redraft around it.
+
+[skills: anthropic-skills:humanizer]
+exit 0

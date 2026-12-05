@@ -1,0 +1,12 @@
+{
+ "workstreams": [
+  {
+   "name": "example-essay",
+   "mode": "writing",
+   "paths": ["docs/essays/**"],
+   "match": ["essay"],
+   "read_first": ["docs/AUDIENCE.md"],
+   "notes": "One line on what this work is and who it is for."
+  }
+ ]
+}

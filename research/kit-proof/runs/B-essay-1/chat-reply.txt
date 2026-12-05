@@ -1,0 +1,10 @@
+The subagent is still drafting. I'll run the humanizer pass on its draft and save it to `essays/intro.md` when it lands.
+
+[skills: humanizer]
+
+The intro is saved to `essays/intro.md`. A subagent drafted it, and I ran the humanizer audit on it. The audit changed nothing: no dashes, no Oxford commas, sentence-case title, and no invented facts or stock AI phrasing.
+
+You gave no project details, so the draft stays general. It opens on three people reading "later this week" differently, then covers time zones, daylight saving and unanswered invitations. It ends on a thesis that a redesign should start from how people talk about time, with the data model serving that language. If you have a specific tool, audience or argument in mind, give me those and I'll redraft.
+
+[skills: humanizer]
+exit 0

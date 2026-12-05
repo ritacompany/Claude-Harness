@@ -1,0 +1,10 @@
+The intro is saved in `essays/intro.md`. It runs about 100 words, under your 120 limit.
+
+A subagent wrote the draft from your earlier notes: a question title, a first sentence about the people who schedule, and a closing "Still open:" line. I made one edit afterward. The draft claimed scheduling people "spend less effort" on slots than on negotiation, which nothing supports, so I reworded it as a framing and not a claim. I checked the result for dashes and Oxford commas and found none.
+
+I read `docs/AUDIENCE.md` (hiring managers reading cold, small tool for one person) but not `.claude/harness/words/essay.md`. The subagent's report says it read two files, and I didn't check which.
+
+The intro never says what the tool does or what changed in the redesign, because there was no source material. If you give me a few concrete details, I'll work them in.
+
+[skills: anthropic-skills:humanizer]
+exit 0

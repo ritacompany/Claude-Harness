@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Counter</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #111;
+    --card: #1c1c1f;
+    --text: #f1f3f5;
+    --muted: #a0a6b0;
+    --accent: #748ffc;
+    --accent-hover: #91a7ff;
+    --focus: #ffd43b;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  html, body { background: #111; }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .counter {
+    width: 100%;
+    max-width: 22rem;
+    padding: clamp(1.5rem, 6vw, 2.5rem);
+    background: var(--card);
+    border: 1px solid #2a2a2e;
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    text-align: center;
+  }
+  h1 {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .count {
+    margin: 0 0 1.5rem;
+    font-size: clamp(3.5rem, 18vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    word-break: break-all;
+  }
+  .buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+  button {
+    flex: 1;
+    min-height: 3.5rem;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1;
+    color: #111;
+    background: var(--accent);
+    border: none;
+    border-radius: 0.875rem;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+  button:hover { background: var(--accent-hover); }
+  button:active { transform: scale(0.96); }
+  button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="counter">
+    <h1>Counter</h1>
+    <p class="count" id="count" role="status" aria-live="polite" aria-atomic="true">0</p>
+    <div class="buttons">
+      <button type="button" id="minus" aria-label="Decrease count">&minus;</button>
+      <button type="button" id="plus" aria-label="Increase count">+</button>
+    </div>
+  </main>
+
+<script>
+  (function () {
+    var KEY = 'tally';
+    var display = document.getElementById('count');
+
+    function load() {
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw === null) return 0;
+        var n = Number(raw);
+        return Number.isSafeInteger(n) ? n : 0;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function save(value) {
+      try {
+        localStorage.setItem(KEY, String(value));
+      } catch (e) {
+        /* storage unavailable or full; keep working in memory */
+      }
+    }
+
+    var count = load();
+
+    function render() {
+      display.textContent = count;
+    }
+
+    function change(delta) {
+      count += delta;
+      render();
+      save(count);
+    }
+
+    document.getElementById('plus').addEventListener('click', function () { change(1); });
+    document.getElementById('minus').addEventListener('click', function () { change(-1); });
+
+    render();
+  })();
+</script>
+</body>
+</html>

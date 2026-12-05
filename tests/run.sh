@@ -21,7 +21,7 @@ check "a skill he already has is not replaced" '[ ! -L "$t/.claude/skills/humani
 check "the other skills are linked" '[ -L "$t/.claude/skills/unlazy" ] && [ -L "$t/.claude/skills/resource-sourcing" ]'
 check "the claim verifier agent is linked" '[ -L "$t/.claude/agents/claim-verifier.md" ] && grep -q "linked agent: claim-verifier" "$t/out1"'
 check "his settings keys and hooks are kept" 'node -e "const s=require(process.argv[1]);process.exit(s.theme===\"dark\"&&s.hooks.Stop[0].hooks[0].command===\"echo mine\"?0:1)" "$S"'
-check "a second install adds no duplicate hooks" 'node -e "const s=require(process.argv[1]);process.exit(s.hooks.PreToolUse.length===1&&s.hooks.UserPromptSubmit.length===1?0:1)" "$S"'
+check "a second install adds no duplicate hooks" 'node -e "const s=require(process.argv[1]);process.exit(s.hooks.PreToolUse.length===3&&s.hooks.UserPromptSubmit.length===1&&JSON.stringify(s.hooks).split(\"kit-relay.mjs\").length===4?0:1)" "$S"'
 check "the turn check and unlazy run once each at the stop" 'node -e "const s=require(process.argv[1]);const c=s.hooks.Stop.flatMap(e=>e.hooks.map(h=>h.command)).join(\"\\n\");process.exit((c.match(/turn-check.mjs/g)||[]).length===1&&(c.match(/unlazy-stop.sh/g)||[]).length===1?0:1)" "$S"'
 check "settings were backed up first" 'ls "$t/.claude/" | grep -q "settings.json.before-harness-"'
 check "the status line is set" 'node -e "const s=require(process.argv[1]);process.exit(String(s.statusLine&&s.statusLine.command).includes(\"usage-statusline\")?0:1)" "$S"'

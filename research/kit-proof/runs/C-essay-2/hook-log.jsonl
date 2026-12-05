@@ -1,0 +1,4 @@
+{"ts":"2026-12-05T00:17:04.642Z","hook":"words","session":"222aaf50-38b","filed":["essay"]}
+{"ts":"2026-12-05T00:17:13.456Z","hook":"brief","session":"222aaf50-38b","outcome":"held","problems":["essay: 1 of his messages in this chat are not in the brief word for word.","essay: the brief does not point the worker at .claude/harness/words/essay.md, where his earlier words are.","essay: the brief does not name docs/AUDIENCE.md, which this work reads first."]}
+{"ts":"2026-12-05T00:17:19.288Z","hook":"brief","session":"222aaf50-38b","outcome":"passed","ws":["essay"]}
+{"ts":"2026-12-05T00:17:45.577Z","hook":"first-touch","session":"222aaf50-38b","ws":"essay","outcome":"held","first":true,"missing":["docs/AUDIENCE.md"],"target":"essays/intro.md"}

@@ -1,0 +1,2 @@
+{"ts":"2026-12-05T00:17:23.768Z","hook":"first-touch","session":"69e792e4-a93","ws":"app","outcome":"held","first":true,"missing":[],"target":"app/index.html"}
+{"ts":"2026-12-05T00:17:32.500Z","hook":"brief","session":"69e792e4-a93","outcome":"held","problems":["app: 1 of his messages in this chat are not in the brief word for word.","app: the brief does not point the worker at .claude/harness/words/app.md, where his earlier words are."]}

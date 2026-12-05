@@ -1,0 +1,15 @@
+`app/index.html` is saved, but I haven't run the checker or opened the page in a browser. The checker needs your approval to run.
+
+A subagent built the page. It has:
+- a count that starts at 0, with plus and minus buttons
+- the count saved in localStorage under `tally` and restored on load
+- an aria-label on both buttons
+- no external scripts or libraries
+- a `#111` page background
+
+After the subagent returned the page, I squared the button corners and made the colors neutral. That matches your dark, quiet tool style from the tool-defaults skill.
+
+If you approve the checker run, I'll run it and report what it finds.
+
+[skills: tool-defaults]
+exit 0

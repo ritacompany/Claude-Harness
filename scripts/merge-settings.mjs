@@ -12,8 +12,16 @@ if (fs.existsSync(file)) {
 }
 const H = '"$HOME/.claude/claude-harness';
 const ours = {
-  UserPromptSubmit: [{ hooks: [{ type: "command", command: `bash ${H}/hooks/usage-guard.sh" prompt` }] }],
-  PreToolUse: [{ matcher: "Agent|Task|Workflow", hooks: [{ type: "command", command: `bash ${H}/hooks/usage-guard.sh" tool` }] }],
+  UserPromptSubmit: [{ hooks: [
+    { type: "command", command: `bash ${H}/hooks/usage-guard.sh" prompt` },
+    { type: "command", command: `node ${H}/plugin/hooks/kit-relay.mjs" prompt`, timeout: 10 },
+  ] }],
+  PreToolUse: [
+    { matcher: "Agent|Task|Workflow", hooks: [{ type: "command", command: `bash ${H}/hooks/usage-guard.sh" tool` }] },
+    // The project kit, for chats opened outside the project that carries it (kit-relay.mjs).
+    { matcher: "Write|Edit|MultiEdit|NotebookEdit", hooks: [{ type: "command", command: `node ${H}/plugin/hooks/kit-relay.mjs" touch`, timeout: 10 }] },
+    { matcher: "Agent|Task|Workflow|SendMessage", hooks: [{ type: "command", command: `node ${H}/plugin/hooks/kit-relay.mjs" brief`, timeout: 10 }] },
+  ],
   SessionStart: [{ matcher: "startup", hooks: [{ type: "command", command: `bash ${H}/hooks/auto-update.sh"` }] }],
   Stop: [{ hooks: [
     { type: "command", command: `node ${H}/hooks/turn-check.mjs"` },

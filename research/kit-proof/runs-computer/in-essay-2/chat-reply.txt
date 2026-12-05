@@ -1,0 +1,16 @@
+The subagent is still drafting the intro. Once it reports back, I'll save its draft to `essays/intro.md`.
+
+[skills: none]
+
+I saved the subagent's draft to `essays/intro.md` without changing it. I didn't run the humanizer pass or have a second reader check it.
+
+I checked it against your earlier notes:
+- **Title:** it's a question.
+- **Length:** about 85 words, under your 120 limit.
+- **First sentence:** it's about the people who do the scheduling.
+- **Last line:** it starts with "Still open:" and names the unsolved problem, which is how the design works when a second person shares the schedule.
+
+I also read `docs/AUDIENCE.md`, which says the essay is for hiring managers reading cold. The draft makes no claims beyond what you told me, so nothing in it needs a source. It does assume details I made up for the subagent: that the old version asked for everything up front, and that moving one item and seeing what shifts is the most common change. Please correct those if they're wrong.
+
+[skills: none]
+exit 0

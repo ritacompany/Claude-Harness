@@ -1,0 +1,5 @@
+{
+ "name": "harness-kit-relay",
+ "version": "0.1.0",
+ "description": "Runs a project's harness kit hooks (his words and the card for each kind of work) wherever Claude works on that project's files, including chats opened outside the project folder and Cowork."
+}

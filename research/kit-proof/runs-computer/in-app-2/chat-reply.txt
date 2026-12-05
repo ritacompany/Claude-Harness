@@ -1,0 +1,14 @@
+The counter app is saved to `app/index.html`. I didn't run the skill's checker script or open the page in a browser, because the checker needs approval and I couldn't get it. If you approve it, I can run it:
+`node …/skills/tool-defaults/scripts/tool-check.mjs app/index.html`
+
+A subagent built the page and I wrote its output to the file. I changed two small things from its version: square button corners and a lighter button border, to match your dark-tool defaults.
+
+- **Buttons:** minus and plus decrease and increase the count, which starts at 0.
+- **Saved count:** it's stored in `localStorage` under the key `tally` and restored on load.
+- **Accessibility:** every button has an `aria-label`.
+- **Page:** the background is `#111`, and it uses inline CSS and JS with no external scripts or libraries.
+
+Before the subagent started, a hook held the brief until it included your earlier note with those requirements. I added that note and it ran.
+
+[skills: tool-defaults]
+exit 0

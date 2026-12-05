@@ -1,0 +1,8 @@
+I saved the subagent's draft to `proj/essays/intro.md`. I haven't run the humanizer voice pass or had anyone else read it.
+
+My first draft ignored three instructions you gave in an earlier chat, so I redid it. The saved version has a question title, comes in under 120 words, and opens on the people who do the scheduling. It ends with a "Still open:" line.
+
+The intro says the redesigned tool is "a small one that serves a single person", which comes from the audience note. It also says the answer was "show what is next and make changes quick", and that the unsolved problem is showing a day that is already too full. You gave no details on those two points, so they are the subagent's inventions. Please check that they match what you actually built, or send me the real details and I'll redo it.
+
+[skills: none]
+exit 0
