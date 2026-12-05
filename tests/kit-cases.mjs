@@ -45,6 +45,8 @@ const msg1 = "For the essay, the title has to be a question and it ends with a l
 words(msg1);
 check("a message naming a workstream is filed there verbatim", essayWords().includes(msg1));
 words("<system-reminder>noise</system-reminder>[SYSTEM NOTIFICATION - NOT USER INPUT] something");
+words('<agent-message from="abc">\n[Subagent hand-back] The text below is the final report of a subagent\n</agent-message>');
+check("a subagent's report is not filed as his words", !fs.readdirSync(path.join(t, ".claude/harness/words")).some(f => fs.readFileSync(path.join(t, ".claude/harness/words", f), "utf8").includes("Subagent hand-back")));
 check("system notifications are not filed as his words", !/SYSTEM NOTIFICATION/.test(fs.readdirSync(path.join(t, ".claude/harness/words")).map(f => fs.readFileSync(path.join(t, ".claude/harness/words", f), "utf8")).join("")));
 words("keep it under 150 words please");
 check("a message naming nothing, before any work, goes to _unfiled", fs.readFileSync(path.join(t, ".claude/harness/words/_unfiled.md"), "utf8").includes("keep it under 150 words please"));

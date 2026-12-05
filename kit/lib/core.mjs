@@ -94,7 +94,9 @@ export function cleanPrompt(p) {
   t = t.replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, "");
   t = t.replace(/<command-(name|message|args)>[\s\S]*?<\/command-\1>/g, "");
   t = t.trim();
-  if (/^\[SYSTEM NOTIFICATION/i.test(t) || /^<(task-notification|webhook-payload|child-session-event)/.test(t)) return "";
+  // Messages the system or another agent put in the chat are not his words.
+  if (/^\[SYSTEM NOTIFICATION/i.test(t) || /^\[Subagent hand-back\]/i.test(t)) return "";
+  if (/^<(task-notification|webhook-payload|child-session-event|agent-message|tools-used-before-summary|local-command-stdout|bash-stdout)\b/.test(t)) return "";
   return t;
 }
 
