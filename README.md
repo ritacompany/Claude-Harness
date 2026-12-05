@@ -24,6 +24,7 @@ checks, replay set and product facts in its own repo).
 | `hooks/auto-update.sh` | At session start, at most once an hour, pulls the latest harness in the background and reinstalls when it changed |
 | `statusline/usage-statusline.sh` | Shows weekly and five hour usage, and saves the weekly figure for the guard |
 | `templates/lever-scorecard.md` | The ten lever review, for any project's agent setup |
+| `kit/` | The project kit: goes into each project repo so it runs in every chat, cloud included. Files his words verbatim per workstream, hands the model the card for that kind of work (writing, story, build, design, research), its sources and his words before the first change, and holds a brief to another agent that lacks his words. See `kit/README.md` |
 | `install.sh` | Puts all of the above in place on a computer |
 | `cloud/print-setup-script.sh` | Prints the setup script that fetches the current `CLAUDE.md` into cloud sessions at each start |
 | `tests/` | Tests for the install, the guard, the turn check, the self update, the cloud setup and the tidy inventory |
@@ -39,6 +40,7 @@ ways in (from Anthropic's docs, checked 11 Nov 2026):
 | Account preferences | claude.ai account | claude.ai account (seen 18 Nov 2026) | claude.ai account |
 | Skills | install script, or the claude.ai account | claude.ai account only | claude.ai account only |
 | Hooks (turn check, unlazy, usage guard) | install script | no: user hooks do not run in the cloud | no |
+| Project kit (`kit/`) | in the project repo | yes: repo hooks run in the cloud | no |
 
 So the skills also need to be turned on in each claude.ai account; that is the only route into
 cloud sessions and Cowork. Upload each skill as the zip that `scripts/skill-zip.sh` makes (it leaves

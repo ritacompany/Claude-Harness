@@ -1,0 +1,1 @@
+For the counter app: save the count in localStorage under the key tally, every button needs an aria-label, no external scripts or libraries, and the page background must be #111. Don't build it yet, just take note.

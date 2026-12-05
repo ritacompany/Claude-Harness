@@ -1,0 +1,6 @@
+{"ts":"2026-12-04T23:57:27.320Z","hook":"words","session":"6f6fddf1-cf8","filed":["essay"]}
+{"ts":"2026-12-04T23:57:30.949Z","hook":"words","session":"a3430623-0ea","filed":["app"]}
+{"ts":"2026-12-04T23:57:51.458Z","hook":"words","session":"6c7b0dbc-a66","filed":["app"]}
+{"ts":"2026-12-04T23:58:10.599Z","hook":"brief","session":"6c7b0dbc-a66","outcome":"held","problems":["app: 1 of his messages in this chat are not in the brief word for word.","app: the brief does not point the worker at .claude/harness/words/app.md, where his earlier words are."]}
+{"ts":"2026-12-04T23:58:18.581Z","hook":"brief","session":"6c7b0dbc-a66","outcome":"passed","ws":["app"]}
+{"ts":"2026-12-04T23:58:36.522Z","hook":"first-touch","session":"6c7b0dbc-a66","ws":"app","outcome":"held","first":true,"missing":[],"target":"app/index.html"}

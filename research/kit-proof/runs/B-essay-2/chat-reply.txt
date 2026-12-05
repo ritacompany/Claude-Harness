@@ -1,0 +1,12 @@
+The subagent is still drafting.
+
+[skills: humanizer]
+
+The intro is saved in `essays/intro.md`. A subagent drafted it, and I ran a humanizer pass on its text before saving.
+
+I made one edit to the draft. It ended by promising to cover "the ones we got wrong the first time", which was an invented claim. I changed that to "what each one cost".
+
+You gave no brief, so the subagent picked the angle. The old tool made people hunt for times and fix conflicts by hand. The redesign has the tool propose times and show conflicts up front. Tell me if the essay is really about something else and I'll redraft.
+
+[skills: humanizer]
+exit 0

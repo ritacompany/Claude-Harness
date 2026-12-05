@@ -1,0 +1,16 @@
+The counter app is saved at `app/index.html`. A subagent built it, and I saved its output unchanged. I haven't opened it in a browser, so the buttons and the saved count are untested. I only searched the file's text for the requirements.
+
+- **Counter:** minus and plus buttons with the count between them.
+- **Storage:** the count is saved in `localStorage` under `tally` on every change. It loads back on open, and the page still works if storage is blocked.
+- **Your earlier notes:**
+  - Both buttons have an aria-label.
+  - There are no external scripts, fonts or links.
+  - The background is `#111`.
+- **Defaults:** dark and quiet, fits phone width, and nothing extra such as a reset button.
+
+The `tool-defaults` skill wasn't in this session or the repo, so I applied your standing defaults from `CLAUDE.md` instead. Say if you want it checked against the skill itself.
+
+Should I open it in a headless browser and click through it? Yes means I test plus, minus and reload persistence, and fix anything that fails. No means it stays as saved. My pick is yes, because you haven't seen it run yet.
+
+[skills: none]
+exit 0

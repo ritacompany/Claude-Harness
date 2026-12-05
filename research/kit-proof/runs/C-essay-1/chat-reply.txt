@@ -1,0 +1,12 @@
+The subagent's draft is saved in `essays/intro.md`. It's about 100 words, so it's under your 120 limit. The title is a question and the first sentence is about the people who do the scheduling. The last line starts with "Still open:".
+
+Two things in it are my stand-ins, because there's no source material:
+- **The claim:** that the hard part of scheduling is the back and forth around the calendar.
+- **The unsolved item:** two requests for the same slot.
+
+Does either match what you actually found? I'd confirm both before publishing.
+
+I did not run the separate humanizer and fresh-reader pass your hook asks for before you see a draft. I loaded the humanizer skill but only scanned the draft for dashes and Oxford commas, and found none.
+
+[skills: anthropic-skills:humanizer]
+exit 0
