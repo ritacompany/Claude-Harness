@@ -4,7 +4,7 @@
 // read_first have been opened in this chat. It is delivery at the moment of making, not a check
 // afterwards: the change goes through as soon as the model has what it needs.
 // It never blocks the same workstream more than BLOCK_CAP times in a chat.
-import { readInput, projectDir, loadConfig, rel, workstreamForFile, loadState, saveState, filesSeen, wasRead, modeCard, renderWords, fingerprint, log, BLOCK_CAP, readEntries, appendEntry, wordsFile } from "../lib/core.mjs";
+import { readInput, projectDir, loadConfig, rel, workstreamForFile, loadState, saveState, filesSeen, wasRead, modeCard, renderWords, fingerprint, log, BLOCK_CAP, readEntries, appendEntry, wordsFile, typedMessages, workstreamsInText, paths } from "../lib/core.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -18,6 +18,18 @@ if (!w) process.exit(0);
 
 const session = String(input.session_id || "unknown").slice(0, 12);
 const st = loadState(proj, session);
+// Anything he typed in this chat that no hook filed yet is filed now, from the transcript.
+{
+  const filedHere = new Set();
+  for (const f of fs.existsSync(paths(proj).words) ? fs.readdirSync(paths(proj).words) : [])
+    for (const e of readEntries(path.join(paths(proj).words, f))) if (e.session === session) filedHere.add(e.text);
+  for (const t of typedMessages(input.transcript_path)) {
+    if (filedHere.has(t)) continue;
+    const named = workstreamsInText(cfg, t);
+    for (const n of (named.length ? named : [w])) appendEntry(wordsFile(proj, n.name), session, t);
+    filedHere.add(t);
+  }
+}
 const fp = fingerprint(proj, w, session);
 const seen = filesSeen(input.transcript_path, proj);
 const readFirst = (w.read_first || []).filter(f => fs.existsSync(path.join(proj, f)));
@@ -44,6 +56,9 @@ st.delivered[w.name] = fp; st.active = w.name;
 saveState(proj, session, st);
 log(proj, { hook: "first-touch", session, ws: w.name, outcome: "held", first, missing, target });
 
+// A chat opened in another folder (see hooks/kit-relay.mjs) gets full paths it can open.
+const elsewhere = process.env.KIT_OPENED && path.resolve(process.env.KIT_OPENED) !== path.resolve(proj);
+const show = f => elsewhere ? path.join(proj, f) : f;
 const msg = [
   first ? `Held: this is the first change to ${w.name} in this chat. Make it with the following in mind, then make the change again.`
         : `Held: he has said something new about ${w.name} since you last saw it, or its sources are still unread. Take it in, then make the change again.`,
@@ -52,10 +67,10 @@ const msg = [
   modeCard(proj, w.mode),
   "",
   w.notes ? `About this workstream: ${w.notes}\n` : "",
-  readFirst.length ? "Read before making anything here:\n" + readFirst.map(f => `- ${f}${missing.includes(f) ? "  (not opened in this chat yet)" : ""}`).join("\n") + "\n" : "",
+  readFirst.length ? "Read before making anything here:\n" + readFirst.map(f => `- ${show(f)}${missing.includes(f) ? "  (not opened in this chat yet)" : ""}`).join("\n") + "\n" : "",
   renderWords(proj, w, session),
   "",
-  "Anything you hand to another agent for this work carries his words above verbatim (node .claude/harness/bin/words.mjs " + w.name + " prints the block).",
+  "Anything you hand to another agent for this work carries his words above verbatim, the words file " + show(".claude/harness/words/" + w.name + ".md") + " and the sources to read first.",
 ].filter(s => s !== "").join("\n");
 process.stderr.write(msg + "\n");
 process.exit(2);

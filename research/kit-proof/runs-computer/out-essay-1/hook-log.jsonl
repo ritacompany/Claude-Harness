@@ -1,0 +1,3 @@
+{"ts":"2026-12-05T00:17:21.181Z","hook":"first-touch","session":"c3579583-e0f","ws":"essay","outcome":"held","first":true,"missing":["docs/AUDIENCE.md"],"target":"essays/intro.md"}
+{"ts":"2026-12-05T00:17:30.542Z","hook":"brief","session":"c3579583-e0f","outcome":"held","problems":["essay: the brief does not point the worker at .claude/harness/words/essay.md, where his earlier words are."]}
+{"ts":"2026-12-05T00:17:34.848Z","hook":"brief","session":"c3579583-e0f","outcome":"passed","ws":["essay"]}

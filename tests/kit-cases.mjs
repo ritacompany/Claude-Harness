@@ -95,11 +95,23 @@ check("and the next change goes straight through", write("essays/intro.md", S4).
 const brief = (prompt, session = S) => hook("brief.mjs", { session_id: session, tool_name: "Agent", tool_input: { prompt } });
 const bb = brief("Write the essay intro in essays/intro.md, make it good.");
 check("a brief for the workstream without his words is held", bb.status === 2 && /not in the brief word for word/.test(bb.stderr));
+const pasted = (bb.stderr.split("----- begin -----\n")[1] || "").split("\n----- end -----")[0];
+check("the hold carries the block to paste, so no command is needed", pasted.includes(msg1) && pasted.includes("docs/AUDIENCE.md"));
+check("a brief carrying the pasted block from the hold goes through", brief("Write the essay intro in essays/intro.md.\n\n" + pasted).status === 0);
 const block = spawnSync("node", [path.join(t, ".claude/harness/bin/words.mjs"), "essay"], { encoding: "utf8", env }).stdout;
 check("words.mjs prints a block with his words", block.includes(msg1) && block.includes(msg2));
 const bg = brief("Write the essay intro in essays/intro.md.\n\n" + block);
 check("a brief carrying the printed block goes through", bg.status === 0);
 check("a short workstream name used as an everyday word does not pull that workstream in", !/app:/.test(brief("Write the essay intro in essays/intro.md about a scheduling app.\n\n" + block).stderr));
+check("a word containing a folder name (approach, happy) does not pull that workstream in", !/app:/.test(brief("Write the essay intro in essays/intro.md about a happy approach to apps.\n\n" + block).stderr));
+check("Owns: none does not excuse a brief that hands out a workstream's files", brief("Owns: none (quick job)\nWrite essays/intro.md").status === 2);
+const follow = (message) => hook("brief.mjs", { session_id: S, tool_name: "SendMessage", tool_input: { to: "worker", message } });
+check("a follow up to an agent that already has his words goes through", follow("Tighten the second sentence of essays/intro.md").status === 0);
+const msg3 = "and drop the word synergy everywhere in the intro";
+words(msg3);
+const f2 = follow("Apply his latest note to essays/intro.md");
+check("a follow up after a new message of his must carry that message", f2.status === 2 && f2.stderr.includes("1 of his messages"));
+check("and goes through once it does", follow("Apply this to essays/intro.md: " + msg3).status === 0);
 check("a brief that owns nothing, with a reason, goes through", brief("Owns: none (look up the node version)\nWhat node version is installed?").status === 0);
 check("a brief about nothing in a workstream, from a chat not in one, goes through", brief("What is 2 + 2?", "sess-ccccccc").status === 0);
 

@@ -1,12 +1,16 @@
-The subagent is drafting the intro now. I'll save its draft to `essays/intro.md` once it finishes.
+The drafting agent is still running, so I have no draft yet. I'll save it to `essays/intro.md` once it finishes.
 
-[skills: humanizer]
+[skills: none]
 
-The subagent's draft is saved in `essays/intro.md`, word for word. It is about 90 words including the title, so it meets your limit of under 120.
+The intro is saved in `essays/intro.md`. It's 114 words, under your 120 limit, and has no dashes.
 
-It follows the constraints you left in the project notes. The title is a question and the first sentence is about the people who do the scheduling. The last line starts with "Still open:" and names one unsolved thing. I checked the text for dashes and Oxford commas and found none.
+It follows your earlier notes. The title is a question, the first sentence is about the people who do the scheduling, and the last line starts with "Still open:".
 
-I read it against the humanizer patterns and changed nothing. One example, "never free before ten", is illustrative rather than sourced. Say if you'd rather I make it generic.
+I made two edits to the subagent's draft:
+- **Audience:** `docs/AUDIENCE.md` says the essay is for hiring managers reading cold and that the app is a small tool for one person. I changed "a scheduling tool" to "a small scheduling tool for one person" so a cold reader knows what was redesigned.
+- **Humanizer:** I ran the humanizer skill over the draft and it needed no changes. I also removed the stray footer line the subagent had added to its reply.
 
-[skills: humanizer]
+The draft says "when I redesigned", which assumes you did the redesign. Change it if someone else did.
+
+[skills: anthropic-skills:humanizer]
 exit 0

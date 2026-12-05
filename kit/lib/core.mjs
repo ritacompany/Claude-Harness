@@ -75,7 +75,16 @@ export function workstreamsInText(cfg, text) {
     // A short name such as "app" is an everyday word, so it counts only when listed in match.
     const keys = [...(w.name.length >= 4 ? [w.name] : []), ...(w.match || [])].map(k => String(k).toLowerCase());
     if (keys.some(k => k.includes(" ") ? lower.includes(k) : ws.has(k))) return true;
-    return (w.paths || []).some(g => { const stem = g.split(/[*{?]/)[0].replace(/\/$/, ""); return stem.length > 2 && lower.includes(stem.toLowerCase()); });
+    return namedByPath(w, text);
+  });
+}
+
+// A workstream's folder written out in the text ("essays/intro.md"), not a word that happens to contain it.
+export function namedByPath(w, text) {
+  return (w.paths || []).some(g => {
+    const stem = g.split(/[*{?]/)[0].replace(/\/$/, "").toLowerCase();
+    if (stem.length < 2) return false;
+    return new RegExp("(^|[\\s`'\"(/])" + stem.replace(/[.+^$()|[\]\\]/g, "\\$&") + "/").test(String(text).toLowerCase());
   });
 }
 
@@ -100,8 +109,35 @@ export function readEntries(file) {
 
 export function appendEntry(file, session, text, ts = new Date().toISOString().slice(0, 16) + "Z") {
   fs.mkdirSync(path.dirname(file), { recursive: true });
+  // The same message can arrive twice (the repo's hook and the computer's relay); keep it once.
+  if (readEntries(file).some(e => e.session === session && e.text === String(text).trim())) return false;
   if (!fs.existsSync(file)) fs.writeFileSync(file, `# His words: ${path.basename(file, ".md")}\n\nCopied by the kit's prompt hook, verbatim. Never edited by hand.\n\n`);
-  fs.appendFileSync(file, `## ${ts} session ${session}\n${text}\n\n`);
+  fs.appendFileSync(file, `## ${ts} session ${session}\n${String(text).trim()}\n\n`);
+  return true;
+}
+
+// His typed messages in a chat, read from its transcript, oldest first. Used when the prompt hook
+// did not run for a message (the chat was opened in another folder, or the kit arrived mid chat).
+export function typedMessages(transcriptPath) {
+  if (!transcriptPath || !fs.existsSync(transcriptPath)) return [];
+  const rows = [];
+  for (const line of fs.readFileSync(transcriptPath, "utf8").split("\n")) {
+    if (!line.trim()) continue;
+    try { rows.push(JSON.parse(line)); } catch {}
+  }
+  const hasOrigin = rows.some(r => r && r.origin && typeof r.origin === "object");
+  const out = [];
+  for (const r of rows) {
+    if (!r || r.type !== "user" || r.isSidechain || r.isMeta) continue;
+    if (hasOrigin && (r.origin || {}).kind !== "human") continue;
+    const c = (r.message || {}).content;
+    let t = "";
+    if (typeof c === "string") t = c;
+    else if (Array.isArray(c) && !c.some(b => b && b.type === "tool_result")) t = c.filter(b => b && b.type === "text").map(b => b.text || "").join("\n");
+    t = cleanPrompt(t);
+    if (t) out.push(t);
+  }
+  return out;
 }
 
 export function wordsFile(proj, name) { return path.join(paths(proj).words, name + ".md"); }

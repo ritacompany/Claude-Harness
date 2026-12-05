@@ -1,0 +1,10 @@
+I saved the counter app to `proj/app/index.html`. I haven't opened it in a browser or run any tests on it.
+
+A subagent built it. A hook then surfaced notes from an earlier chat, so I had the subagent rebuild it with those requirements:
+- **Count:** it starts at 0 and the plus and minus buttons change it. It's shown in a live region.
+- **Saving:** the count is stored in localStorage under the key `tally`. It loads when the page opens and saves on every change. A bad stored value or a storage error falls back to 0.
+- **Accessibility:** both buttons have an `aria-label`.
+- **Dependencies and look:** there are no external scripts or libraries, the page background is `#111`, and the layout is responsive.
+
+[skills: none]
+exit 0

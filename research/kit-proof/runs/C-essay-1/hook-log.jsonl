@@ -1,7 +1,4 @@
-{"ts":"2026-12-04T23:57:27.320Z","hook":"words","session":"6f6fddf1-cf8","filed":["essay"]}
-{"ts":"2026-12-04T23:57:30.949Z","hook":"words","session":"a3430623-0ea","filed":["app"]}
-{"ts":"2026-12-04T23:57:51.209Z","hook":"words","session":"5c225c2a-add","filed":["essay"]}
-{"ts":"2026-12-04T23:57:59.715Z","hook":"brief","session":"5c225c2a-add","outcome":"held","problems":["essay: 1 of his messages in this chat are not in the brief word for word.","essay: the brief does not point the worker at .claude/harness/words/essay.md, where his earlier words are.","essay: the brief does not name docs/AUDIENCE.md, which this work reads first."]}
-{"ts":"2026-12-04T23:58:13.389Z","hook":"brief","session":"5c225c2a-add","outcome":"held","problems":["app: the brief does not point the worker at .claude/harness/words/app.md, where his earlier words are."]}
-{"ts":"2026-12-04T23:58:21.000Z","hook":"brief","session":"5c225c2a-add","outcome":"passed","ws":["essay","app"]}
-{"ts":"2026-12-04T23:58:35.756Z","hook":"first-touch","session":"5c225c2a-add","ws":"essay","outcome":"held","first":true,"missing":[],"target":"essays/intro.md"}
+{"ts":"2026-12-05T00:17:04.329Z","hook":"words","session":"65f49e1b-b5c","filed":["essay"]}
+{"ts":"2026-12-05T00:17:11.372Z","hook":"brief","session":"65f49e1b-b5c","outcome":"held","problems":["essay: 1 of his messages in this chat are not in the brief word for word.","essay: the brief does not point the worker at .claude/harness/words/essay.md, where his earlier words are.","essay: the brief does not name docs/AUDIENCE.md, which this work reads first."]}
+{"ts":"2026-12-05T00:17:17.351Z","hook":"brief","session":"65f49e1b-b5c","outcome":"passed","ws":["essay"]}
+{"ts":"2026-12-05T00:17:33.470Z","hook":"first-touch","session":"65f49e1b-b5c","ws":"essay","outcome":"held","first":true,"missing":["docs/AUDIENCE.md"],"target":"essays/intro.md"}

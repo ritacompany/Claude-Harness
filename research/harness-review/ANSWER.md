@@ -37,6 +37,19 @@ work. What was built was a set of personal rules plus checks on the form of a re
 footer), placed where cloud chats cannot see them, and the part that matters most (working from
 his words) lived in one project.
 
+## Every place a chat can run
+
+| Where | What reaches it | Proven |
+| --- | --- | --- |
+| Cloud session on the repo | The kit, through the repo's hooks | Yes, fresh chats |
+| Claude Code on his computer, opened in the project (terminal or the desktop app's Code tab) | The kit through the repo's hooks, plus the personal layer's hooks | Yes, in a container set up like his Mac; not on the Mac itself |
+| Claude Code on his computer, opened in another folder | The kit through the relay `install.sh` adds | Yes, same container |
+| Cowork | Plugins on the claude.ai account run their hooks there (support.claude.com, "Use plugins in Claude"), so `plugin/` carries the relay | No, untried |
+| Claude in the browser | No hooks run in chat at all, only text: preferences, project instructions, skills | Nothing to enforce with; text only, which the proof shows is skipped about half the time |
+
+So for work where his words must hold, the place to do it is Claude Code, on the computer or in
+the cloud. A browser chat can read the words files but nothing makes it.
+
 ## The fix
 
 See `kit/README.md` and the proof in `research/kit-proof/RESULT.md`.

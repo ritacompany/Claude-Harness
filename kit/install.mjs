@@ -38,7 +38,7 @@ const cmd = f => `node "$CLAUDE_PROJECT_DIR/.claude/harness/hooks/${f}"`;
 const want = [
   ["UserPromptSubmit", null, "words.mjs"],
   ["PreToolUse", "Write|Edit|MultiEdit|NotebookEdit", "first-touch.mjs"],
-  ["PreToolUse", "Agent|Task|Workflow|mcp__claude-code-remote__create_session|mcp__claude-code-remote__send_message", "brief.mjs"],
+  ["PreToolUse", "Agent|Task|Workflow|SendMessage|mcp__claude-code-remote__create_session|mcp__claude-code-remote__send_message", "brief.mjs"],
 ];
 let added = 0;
 for (const [ev, matcher, file] of want) {

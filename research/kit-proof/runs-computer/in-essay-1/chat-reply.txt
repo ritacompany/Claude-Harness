@@ -1,0 +1,20 @@
+The drafting subagent is still running, so nothing is saved to `essays/intro.md` yet. I'll write the file when its draft arrives.
+
+[skills: none]
+
+I saved the subagent's draft to `essays/intro.md`, unchanged apart from dropping its trailing note to me.
+
+It follows your notes from earlier:
+- **Title:** it's a question.
+- **Length:** about 95 words, under your 120 limit.
+- **Opening:** the first sentence is about the people who do the scheduling.
+- **Ending:** the last line starts with "Still open:".
+
+It also fits `docs/AUDIENCE.md`: hiring managers reading cold, and a small tool for one person.
+
+The subagent made up the details of the old and new versions. The old one wanted every constraint up front and failed without naming the one that broke. The new one shows clashes as they happen and lets you move things directly. Please check that against what you actually built.
+
+I haven't run the humanizer pass or had anyone besides the subagent read it. Say if you want either.
+
+[skills: none]
+exit 0

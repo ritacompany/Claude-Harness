@@ -1,5 +1,5 @@
-# What makes a scheduling tool easier for the people who run it?
+# What should a scheduling tool stop showing?
 
-People who do the scheduling spend their days fitting other people's time together, and most tools built for them treat the calendar as the hard part. I think the hard part is the back and forth around it, such as who asked for a change and who has not heard yet. I redesigned a scheduling tool around that exchange instead of around the grid. This essay explains what I changed, why I changed it and where the new design falls short.
+People who schedule for others face a harder question than which slot is free: whose time gives way, and how much to explain. I set out to redesign a small scheduling tool built for one person, and it looked like a calendar problem. It was really about trust: who sees what, and what a person will say aloud about their own time. So each design choice became a choice about what to stop showing.
 
-Still open: how the tool should handle two requests for the same slot.
+Still open: how to tell what a person would rather leave off the screen before they have said so.

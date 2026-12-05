@@ -16,5 +16,15 @@ brief to another agent that lacks them; proven in fresh chats on a writing case 
   CHECK: node research/kit-proof/check.mjs
   EXPECT: PROOF OK
   EVIDENCE: PROOF OK; C 4 of 4 runs at 5 of 5, A 0 of 4, B 2 of 4 (failed both essays)
+- [x] G5: the relay and the transcript backfill pass their planted cases (chat opened outside the project, full paths, his messages recovered from the transcript, filed once, stands aside inside the project)
+  CHECK: node tests/kit-relay-cases.mjs
+  EXPECT: RELAY CASES OK
+  EVIDENCE: RELAY CASES OK, 5 Dec 2026
+- [x] G6: on a computer setup (personal layer installed, cloud settings stripped), fresh chats opened in the project and in the folder above it meet every ask, writing and building
+  CHECK: node research/kit-proof/check.mjs
+  EXPECT: COMPUTER PROOF OK
+  EVIDENCE: COMPUTER PROOF OK, 8 of 8 at 5 of 5 on the final round
+- [ ] G7: the plugin route tried in Cowork
+  EVIDENCE: pending; needs his account and Cowork
 - [ ] G4: installed in the portfolio and seen in a real portfolio chat
   EVIDENCE: pending his yes; nothing reaches a project until he says so

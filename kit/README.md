@@ -19,6 +19,17 @@ Every hook gives way after three holds of the same thing in one chat, so it can 
 and lets everything through when the config is missing or broken. Each run is logged to
 `.claude/harness/state/log.jsonl` (not kept in git).
 
+## Where it runs
+
+| Where the chat runs | Does the kit run? |
+| --- | --- |
+| Cloud session on the project's repo | Yes: the repo's hooks run there |
+| Claude Code on his computer (terminal or the desktop app's Code tab), opened in the project | Yes: the same repo hooks |
+| Claude Code on his computer, opened in another folder | Yes, once `install.sh` has run on that computer: `plugin/hooks/kit-relay.mjs` runs the project's kit hooks for any change to a file inside a project that carries the kit, and recovers his messages from the chat's transcript |
+| A chat already open when the kit was installed | No: hooks are read when a chat starts |
+| Cowork | Not yet tried. Cowork runs hooks from plugins on the claude.ai account, so `plugin/` (the relay as a plugin) is the route; see `plugin/README.md` |
+| Claude in the browser | No: chats there run no hooks at all, so only text reaches them (preferences, project instructions, skills) |
+
 ## Kinds of work
 
 One card per kind of work in `modes/`: `writing`, `story`, `build`, `design`, `research`. Each says

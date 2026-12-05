@@ -21,6 +21,7 @@ checks, replay set and product facts in its own repo).
 | `hooks/usage-guard.sh` | At 75% of the weekly limit it tells Claude to wrap up; at 85% it refuses to start agents or workflows |
 | `hooks/turn-check.mjs` | At the end of each turn, blocks a reply with a dash, an Oxford comma or no footer, and one that started a scheduled task, reminder or PR watch nobody asked for in that chat |
 | `hooks/unlazy-stop.sh` | Runs unlazy's own check, which refuses a done claim while gates are unmet |
+| `plugin/hooks/kit-relay.mjs` | On a computer, runs a project's kit hooks for a chat opened outside that project (home folder, parent folder, another repo), so his words and the card still arrive. Stands aside when the chat was opened in the project itself |
 | `hooks/auto-update.sh` | At session start, at most once an hour, pulls the latest harness in the background and reinstalls when it changed |
 | `statusline/usage-statusline.sh` | Shows weekly and five hour usage, and saves the weekly figure for the guard |
 | `templates/lever-scorecard.md` | The ten lever review, for any project's agent setup |
@@ -40,7 +41,7 @@ ways in (from Anthropic's docs, checked 11 Nov 2026):
 | Account preferences | claude.ai account | claude.ai account (seen 18 Nov 2026) | claude.ai account |
 | Skills | install script, or the claude.ai account | claude.ai account only | claude.ai account only |
 | Hooks (turn check, unlazy, usage guard) | install script | no: user hooks do not run in the cloud | no |
-| Project kit (`kit/`) | in the project repo | yes: repo hooks run in the cloud | no |
+| Project kit (`kit/`) | in the project repo; `kit-relay.mjs` covers chats opened in another folder | yes: repo hooks run in the cloud | through the account plugin in `plugin/`, untried |
 
 So the skills also need to be turned on in each claude.ai account; that is the only route into
 cloud sessions and Cowork. Upload each skill as the zip that `scripts/skill-zip.sh` makes (it leaves

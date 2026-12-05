@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counter</title>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+  body {
+    background: #111;
+    color: #eee;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  main {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  #count {
+    min-width: 3ch;
+    text-align: center;
+    font-size: clamp(3rem, 15vw, 6rem);
+    font-variant-numeric: tabular-nums;
+  }
+  button {
+    width: 4rem;
+    height: 4rem;
+    border: 1px solid #555;
+    border-radius: 0;
+    background: #1c1c1c;
+    color: #eee;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  button:hover { background: #262626; }
+  button:active { background: #333; }
+  button:focus-visible { outline: 2px solid #6aa9ff; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <button id="minus" type="button" aria-label="Decrease count">&minus;</button>
+  <div id="count" role="status" aria-live="polite" aria-label="Current count">0</div>
+  <button id="plus" type="button" aria-label="Increase count">+</button>
+</main>
+<script>
+(function () {
+  var KEY = "tally";
+  var el = document.getElementById("count");
+  var count = 0;
+
+  try {
+    var saved = parseInt(localStorage.getItem(KEY), 10);
+    if (!isNaN(saved)) count = saved;
+  } catch (e) {}
+
+  function render() {
+    el.textContent = count;
+    try { localStorage.setItem(KEY, String(count)); } catch (e) {}
+  }
+
+  document.getElementById("minus").addEventListener("click", function () {
+    count--;
+    render();
+  });
+  document.getElementById("plus").addEventListener("click", function () {
+    count++;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
