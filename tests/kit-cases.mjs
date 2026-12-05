@@ -116,10 +116,10 @@ check("a brief that owns nothing, with a reason, goes through", brief("Owns: non
 check("a brief about nothing in a workstream, from a chat not in one, goes through", brief("What is 2 + 2?", "sess-ccccccc").status === 0);
 
 // Seeding from words the project already keeps verbatim.
-fs.writeFileSync(path.join(t, "docs/his-messages.md"), "# His messages\n\nIntro line.\n\n## 2026-12-03 01:12 UTC\n\nThe essay opens on the reader, not on me.\n\n## 2026-12-03 01:17 UTC\n\nKeep the tense plain.\n");
+fs.writeFileSync(path.join(t, "docs/his-messages.md"), "# His messages\n\nCopied by script, word for word.\n\nHis first note before any heading.\n\n## 2026-12-03 01:12 UTC\n\nThe essay opens on the reader, not on me.\n\n## 2026-12-03 01:17 UTC\n\nKeep the tense plain.\n");
 const seed = () => spawnSync("node", [path.join(t, ".claude/harness/bin/seed.mjs"), "essay", "docs/his-messages.md"], { encoding: "utf8", env });
 const sd1 = seed(), sd2 = seed();
-check("seeding files each section as one entry", /SEEDED 2/.test(sd1.stdout) && essayWords().includes("The essay opens on the reader, not on me.") && essayWords().includes("## 2026-12-03T01:12 session seed:his-messages"));
+check("seeding files each section as one entry, and his words before the first heading", /SEEDED 3/.test(sd1.stdout) && essayWords().includes("His first note before any heading.") && !essayWords().includes("Copied by script") && essayWords().includes("The essay opens on the reader, not on me.") && essayWords().includes("## 2026-12-03T01:12 session seed:his-messages"));
 check("seeding twice adds nothing", /SEEDED 0/.test(sd2.stdout));
 
 // It cannot trap a chat.
