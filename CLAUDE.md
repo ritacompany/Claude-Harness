@@ -127,6 +127,13 @@ Retitled: "old" to "new". That line is the one allowed status note. Keep any tit
 Hook logs and gate ledgers that matter are kept in git with the work, not left in a folder that dies
 with the container.
 
+## EGM reports
+<!-- rule: egm | surfaces: code | match: EGM artifact directory -->
+
+EGM review reports and drafts go in `.egm/` in the project, which git ignores on this computer.
+
+EGM artifact directory: .egm
+
 ## Keeping the rules clean
 <!-- rule: tidy | surfaces: code | match: one home; tidy skill; retired.md -->
 
