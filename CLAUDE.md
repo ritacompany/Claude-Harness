@@ -76,8 +76,8 @@ deck or a doc, run the humanizer skill's full pass on it (draft, audit, final), 
   picked, or work I asked for in Figma. A project's own Figma steps win where they are more specific.
 - Any tool, board, canvas, editor, tuner, playground, prototype, dashboard, deck or page built for me
   loads the tool-defaults skill first and passes its check before I see it: my standing defaults
-  (collapsible sidebars, fully responsive, dark quiet chrome, autosave and hand back) come from it, so
-  I never ask for them again.
+  (collapsible sidebars, fully responsive, my dark rounded Aspekta look, autosave and hand back) and
+  the starter kit every tool is built from come from it, so I never ask for them again.
 - The skills this file names that live in this harness repo (tool-defaults, taste, tidy) are read
   from `skills/<name>/SKILL.md` in the repo whenever the skill is not loaded in the session (attach
   ritacompany/claude-harness read only if it is not here). Design craft I send to keep (a reel, a tip

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starter tool</title>
+<meta name="claude:search" content="A starter for small web tools: a dark, rounded interface with a collapsible item sidebar, a preview area and a right control panel with Design and Notes tabs. Values change by typing or by dragging a field label, save on their own and go back through a Send back dialog with a copy button. Similar to a Figma style inspector or a tuning panel.">
+<link rel="stylesheet" href="tool.css">
+<style>
+/* the tool's own content goes here; the chrome comes from tool.css */
+.preview{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.preview .head{display:grid;gap:10px}
+.preview h1{font-size:var(--fs-title);letter-spacing:-.03em;line-height:1}
+.preview .sub{color:var(--muted);max-width:60ch}
+.sample{transition:background .15s var(--ease),border-radius .15s var(--ease)}
+.sample blockquote{font-size:var(--q,28px);line-height:1.2;letter-spacing:-.02em;font-weight:500;text-wrap:balance}
+.sample .stat{font-size:calc(var(--q,28px) * 2.2);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.sample .who{margin-top:16px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Items">
+    <div class="brandrow">
+      <span class="brand">Starter tool</span>
+      <button class="ib" type="button" data-collapse="side" aria-label="Hide the sidebar" title="Hide the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button>
+    </div>
+    <div>
+      <span class="label">Items</span>
+      <nav class="nav" id="items" aria-label="Items"></nav>
+    </div>
+    <p class="hint" style="padding:0 8px">Pick an item and tune it. Everything saves as you go.</p>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+
+  <main class="centre">
+    <div class="top">
+      <div class="seg" role="group" aria-label="Preview width">
+        <button type="button" data-w="wide" aria-pressed="true">Desktop</button>
+        <button type="button" data-w="narrow" aria-pressed="false">Phone</button>
+      </div>
+      <span class="what" id="what"></span>
+      <span class="saved" data-saved>All changes saved</span>
+      <button class="ghost" type="button" id="reset">Reset item</button>
+      <button class="solid" type="button" id="sendBtn">Send back</button>
+    </div>
+    <div class="stage"><div class="wrap"><div class="preview" id="preview"></div></div></div>
+  </main>
+
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the right panel" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="Controls">
+    <div class="tabs" role="tablist" id="paneTabs" aria-label="Panel">
+      <button role="tab" id="tabDesign" aria-controls="paneDesign" aria-selected="true">Design</button>
+      <button role="tab" id="tabNotes" aria-controls="paneNotes" aria-selected="false">Notes</button>
+      <button class="ib" type="button" data-collapse="panel" aria-label="Hide the right panel" title="Hide the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button>
+    </div>
+    <div class="pane" id="paneDesign" role="tabpanel" aria-labelledby="tabDesign">
+      <details class="group" open>
+        <summary>Size and shape <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8l5 5 5-5"/></svg></summary>
+        <div class="fields">
+          <label class="nf"><span class="nl">Type</span><input type="number" min="14" max="64" step="1" data-f="size"></label>
+          <label class="nf"><span class="nl">Radius</span><input type="number" min="0" max="48" step="1" data-f="radius"></label>
+          <label class="nf"><span class="nl">Padding</span><input type="number" min="8" max="96" step="2" data-f="pad"></label>
+          <label class="nf"><span class="nl">Width</span><select data-f="width"><option value="480">Narrow</option><option value="720">Medium</option><option value="100%">Full</option></select></label>
+        </div>
+      </details>
+      <details class="group" open>
+        <summary>Surface <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8l5 5 5-5"/></svg></summary>
+        <div class="fields">
+          <label class="cf wide"><span class="nl">Fill</span><input type="color" data-f="fill" aria-label="Fill colour"><input type="text" data-f="fillHex" aria-label="Fill hex" maxlength="7"></label>
+          <label class="sw wide">Outline <input type="checkbox" data-f="outline"></label>
+        </div>
+      </details>
+      <p class="hint">Drag a field's label sideways to scrub its value; hold Shift for bigger steps.</p>
+    </div>
+    <div class="pane" id="paneNotes" role="tabpanel" aria-labelledby="tabNotes" hidden>
+      <label class="label" for="notes" style="padding:0;margin-bottom:8px">Notes for this item</label>
+      <textarea id="notes" rows="8" data-f="notes" placeholder="What should change, in your words"></textarea>
+    </div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the right panel" title="Show the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+</div>
+
+<script src="tool.js"></script>
+<script>
+// Replace ITEMS and draw() with the tool's real content; keep the store, shell, tabs and send wiring.
+const ITEMS = [
+  { id: 'quote', name: 'Pull quote', kind: 'quote', text: 'Good tools disappear. You notice the work, not the panel around it.', who: 'Studio notes, December' },
+  { id: 'stat', name: 'Stat block', kind: 'stat', text: '137', who: 'hero layouts sorted into the library' },
+  { id: 'card', name: 'Feature card', kind: 'quote', text: 'Every control saves the moment you touch it, so closing the tab loses nothing.', who: 'How this starter behaves' }
+];
+const BASE = { size: 28, radius: 16, pad: 32, width: '720', fill: '#121212', fillHex: '#121212', outline: true, notes: '' };
+const st = Tool.store('starter-tool-v1', { item: 'quote', w: 'wide', values: {} });
+const vals = () => ({ ...BASE, ...(st.get().values[st.get().item] || {}) });
+const setVal = (patch) => { const s = st.get(); st.set({ values: { ...s.values, [s.item]: { ...vals(), ...patch } } }); };
+
+function drawNav() {
+  const nav = document.getElementById('items'); nav.textContent = '';
+  for (const it of ITEMS) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'row';
+    b.setAttribute('aria-current', String(it.id === st.get().item));
+    const edited = st.get().values[it.id] ? 'edited' : '';
+    b.innerHTML = '<span></span><i></i>'; b.firstChild.textContent = it.name; b.lastChild.textContent = edited;
+    b.onclick = () => { st.set({ item: it.id }); drawAll(); };
+    nav.appendChild(b);
+  }
+}
+function drawFields() {
+  const v = vals();
+  for (const el of document.querySelectorAll('[data-f]')) { const k = el.dataset.f; if (el.type === 'checkbox') el.checked = !!v[k]; else el.value = v[k]; }
+}
+function draw() {
+  const it = ITEMS.find((i) => i.id === st.get().item), v = vals(), p = document.getElementById('preview');
+  const narrow = st.get().w === 'narrow';
+  p.innerHTML = '<div class="head"><h1></h1><p class="sub"></p></div><div class="sample card"></div>';
+  p.querySelector('h1').textContent = it.name;
+  p.querySelector('.sub').textContent = narrow ? 'Shown at phone width, 390 pixels.' : 'Shown at desktop width.';
+  const c = p.querySelector('.sample');
+  c.style.cssText = `--q:${v.size}px;border-radius:${v.radius}px;padding:${v.pad}px;background:${v.fill};border-color:${v.outline ? 'var(--line2)' : 'transparent'};width:${narrow ? '390px' : v.width === '100%' ? '100%' : v.width + 'px'};max-width:100%`;
+  c.innerHTML = it.kind === 'stat' ? '<div class="stat"></div><div class="who"></div>' : '<blockquote></blockquote><div class="who"></div>';
+  c.firstChild.textContent = it.kind === 'stat' ? it.text : '“' + it.text + '”';
+  c.lastChild.textContent = it.who;
+  document.getElementById('what').textContent = it.name + (st.get().values[it.id] ? ', edited' : ', as it started');
+  document.querySelectorAll('[data-w]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.w === st.get().w)));
+}
+function drawAll() { drawNav(); drawFields(); draw(); }
+
+for (const el of document.querySelectorAll('[data-f]')) {
+  el.addEventListener('input', () => {
+    const k = el.dataset.f, val = el.type === 'checkbox' ? el.checked : el.type === 'number' ? +el.value : el.value;
+    const patch = { [k]: val };
+    if (k === 'fill') patch.fillHex = val;
+    if (k === 'fillHex' && /^#[0-9a-f]{6}$/i.test(val)) patch.fill = val;
+    setVal(patch); drawNav(); draw();
+  });
+}
+document.querySelectorAll('[data-w]').forEach((b) => (b.onclick = () => { st.set({ w: b.dataset.w }); draw(); }));
+document.getElementById('reset').onclick = () => { const s = st.get(); const values = { ...s.values }; delete values[s.item]; st.set({ values }); drawAll(); };
+document.getElementById('sendBtn').onclick = () => {
+  const s = st.get();
+  const lines = ITEMS.filter((i) => s.values[i.id]).map((i) => {
+    const v = { ...BASE, ...s.values[i.id] };
+    return `${i.name}: type ${v.size}px, radius ${v.radius}px, padding ${v.pad}px, width ${v.width === '100%' ? 'full' : v.width + 'px'}, fill ${v.fill}, outline ${v.outline ? 'on' : 'off'}` + (v.notes ? `\n  notes: ${v.notes}` : '');
+  });
+  Tool.send('Send back to the chat', lines.length ? lines.join('\n') : 'Nothing edited yet.');
+};
+
+Tool.shell(st); Tool.tabs(st); Tool.numbers(); drawAll();
+</script>
+</body>
+</html>

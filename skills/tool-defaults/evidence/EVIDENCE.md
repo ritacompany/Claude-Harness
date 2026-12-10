@@ -20703,3 +20703,31 @@ Sources: archived claude.ai chats (mondaihistory), cloud Claude Code sessions, a
 - date: 2026-11-12
 - context: Divider tokens
 - tags: process | frustration · standing: yes
+
+### E2953 · Tool look: Aspekta, the header at medium
+- quote: "I like Aspekta the best but I would make the header medium instead"
+- source: ritacompany/swipe LEDGER.md (decision of 8 Dec 2026) and .unlazy/library-home/GATES.md scope line
+- date: 2026-12-08
+- context: Picking the Swipe library page look from round 2 boards; board A (Aspekta, rounded, dark) won
+- tags: style · standing: yes (made the default for every tool by E2956)
+
+### E2954 · Tool look: a clean collapsible sidebar with no card, no orange selection
+- quote: "I don't want the orange selected button"; the sidebar "clean ... in the style of G where there's no card for it" and "collapsible too"; "like a Slack left sidebar menu"
+- source: ritacompany/swipe .unlazy/font-round/GATES.md scope line (his words, 8 Dec 2026)
+- date: 2026-12-08
+- context: Font round for the Swipe library page
+- tags: style · standing: yes (made the default for every tool by E2956)
+
+### E2955 · Tool look: no mono in the chrome
+- quote: get rid of the mono look in the top tabs
+- source: ritacompany/swipe .unlazy/font-round/GATES.md scope line (his words as recorded there, 8 Dec 2026)
+- date: 2026-12-08
+- context: Font round for the Swipe library page
+- tags: style · standing: yes
+
+### E2956 · Every tool starts clean and organised in that look
+- quote: "I'm talking about just the UI itself, like using the skills and making it look nice and have things work, you know, having the AI informed. So even when I'm having a simple tool created, that it's cleaner and a little bit more organized from the get-go"
+- source: session_01NtNprp11KBw5xSx3eaE8Nu (claude.ai/code), his second message, 10 Dec 2026, after finding the Swipe page builder
+- date: 2026-12-10
+- context: He asked that the Swipe library and page builder look and craft be the default for every tool, and that the information be accessible to every session
+- tags: style | process · standing: yes
