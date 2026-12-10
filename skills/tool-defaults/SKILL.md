@@ -1,6 +1,6 @@
 ---
 name: tool-defaults
-description: Chadwick's standing defaults for any tool, page or interface Claude builds for him, written from 2,952 of his own quotes (Mar to Nov 2026). Load before building or changing an option set, review or decision board, design canvas, editor, tuner, playground, prototype, dashboard or tracker, deck, explainer, reading page, handoff page or small web tool for him, in any project. It sets the baseline every tool meets (collapsible sidebars, fully responsive, dark quiet chrome, autosave and hand back, plain labels) and routes to one short file per tool type. Not for Mondai product screens, which follow mondai-design.
+description: Chadwick's standing defaults for any tool, page or interface Claude builds for him, written from 2,956 of his own quotes (Mar to Dec 2026). Load before building or changing an option set, review or decision board, design canvas, editor, tuner, playground, prototype, dashboard or tracker, deck, explainer, reading page, handoff page or small web tool for him, in any project. It sets the baseline every tool meets (collapsible sidebars, fully responsive, his dark rounded Aspekta look, autosave and hand back, plain labels), hands over a starter kit every tool is built from and routes to one short file per tool type. Not for Mondai product screens, which follow mondai-design.
 ---
 
 # Tool defaults
@@ -21,8 +21,14 @@ or two rules seem to pull apart.
    - Dashboards, trackers, status pages: `references/dashboards.md`
 2. Write the running list of everything he asked for, his asides included, before building. It is
    the acceptance test.
-3. Build to the baseline below plus the type file.
-4. Run the check in "Before he sees it". Only then send it.
+3. Start from the starter kit in `starter/` (see Starter below), even for a one screen tool: keep its
+   chrome, replace its content. Never restyle the chrome from scratch.
+4. Read the taste library index (ritacompany/swipe `taste/INDEX.md`, through the taste skill or the
+   repo) and apply every default yes row whose surfaces include product-ui and whose condition holds
+   in this tool. Open only those entries. Note each one you applied.
+5. Build to the baseline below plus the type file.
+6. Run the check in "Before he sees it". Only then send it.
+(E2956)
 
 Choose the tool type and the tech yourself and say why in one line; do not ask him to choose.
 Where a project's own skill is more specific (mondai-design for Mondai screens, the portfolio
@@ -50,10 +56,15 @@ Layout and shell
   items. Bars that hold controls stick to the top. (E2017, E1638, E2252, E2579, E2454)
 
 Look
-- His tools are dark, neutral and quiet: black ground, light grey lines and text, square corners,
-  Heebo with IBM Plex Sans Mono, no product green, nothing that reads as a call to action and
-  nothing in the chrome competing with the work.
-  (E1127, E1585, E2157, E1434, E2020, E2021, E2022, E2198, E2920, E2483)
+- His tools share one look, the one he picked for the Swipe library page on 8 Dec and the page
+  builder reused: dark, neutral and quiet, Aspekta (titles at medium, nothing heavier than 600),
+  rounded corners that step down when nested, translucent lines and fills, each raised surface a
+  step lighter than the ground, no shadows except on menus and dialogs. No accent colour: selection
+  is a lighter fill with white text at the same weight, never an orange or green button. Sidebar
+  rows sit clean with no card around them. Mono only inside content that shows code or data, never
+  in the chrome. No product green, nothing that reads as a call to action and nothing in the chrome
+  competing with the work. The tokens and parts are in `starter/tool.css`.
+  (E2953, E2954, E2955, E2956, E1127, E1585, E2157, E1434, E2022, E2198, E2920, E2483)
 - In his tools, no bright white blocks, fills or panels: white is for text, and surfaces use dark
   greys with a light stroke. (E2206, E2591, E2593, E2859, E2592)
 - Every label and line is easy to read: nothing tiny or thin and no text that blends into a grey
@@ -111,6 +122,27 @@ Scope
 - Do every setup step yourself; the tool works without him editing config or running anything.
   (E0730, E1554, E1858, E2718, E2735, E2933)
 
+## Starter
+
+`starter/` holds the look and the behaviour every tool starts from, so a simple tool is clean and
+organised from the first version (E2956):
+
+- `tool.css`: the tokens (ground, surfaces, lines, fills, text, radii, five type sizes) and the
+  parts: icon, ghost, solid and toolbar buttons, segmented control, sidebar rows, rails, the right
+  panel with tabs and a drag grip, folding control groups, Figma style number fields, colour fields
+  with hex, switches, cards, menus, the send back dialog, and the laptop and phone layouts.
+- `tool.js`: `Tool.store` (autosave to localStorage), `Tool.shell` (sides collapse to rails, the
+  right panel drags wider, both remembered), `Tool.tabs`, `Tool.numbers` (drag a label to scrub),
+  `Tool.bind` and `Tool.send` (the values as plain text with a copy button).
+- `starter.html`: a working tool built from both; copy it and replace the items and the drawing.
+- `inline.mjs`: `node <skill-dir>/starter/inline.mjs tool.html out.html` makes one self-contained
+  file with the fonts embedded; publish that file and run the checker on it.
+- `fonts/`: Aspekta 400, 500 and 600 under the SIL Open Font License.
+- The starter as he sees it, live: https://claude.ai/artifact/W2jC2aQozpzqUTx8aiTHex
+
+A project with its own look for a page (a brochure, a case study, his portfolio) keeps that look in
+the content area; the chrome around it stays the starter's.
+
 ## Delivery
 
 - Send one link that opens the live working page in his browser (not an app), in the same reply as
@@ -136,10 +168,13 @@ Scope
 
 - Open it in a real browser and click every tab, control and state at phone and desktop width.
   Run the checker and fix what it reports:
-  `node <skill-dir>/scripts/tool-check.mjs <file.html or url>`.
+  `node <skill-dir>/scripts/tool-check.mjs <file.html or url>`, on the inlined file when the tool
+  is built from the starter.
   (E0019, E0088, E0194, E0301, E1994, E0957, E1823, E2438, E2648)
 - Look at the screenshots the checker saves and compare them with his reference; judge what you
   see, not the code. (E1380, E1398, E1512, E2745, E2829, E2641)
+- Run the "How to check it" line of every taste entry applied in step 4 and fix what fails.
+  (E2956)
 - Tick every item on the running list; build anything missing.
   (E0049, E0517, E0562, E1993, E2116, E2153, E2625, E2755, E2886)
 - End by saying in one line what is finished and whether anything is left that is ours to do.
