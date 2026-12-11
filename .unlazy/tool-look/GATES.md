@@ -25,7 +25,8 @@ Scope (his words, 10 Dec 2026): "I'm talking about just the UI itself, like usin
 - [x] G4: screenshots of the starter at 390 and 1440 looked at by eye beside the Swipe page builder; they read as the same family
   EVIDENCE: 10 Dec 2026: starter at 1440 and 390 beside the builder at 1440. Same ground, rails, tabs, segmented control, row selection fill and Aspekta. Found and fixed: at 390 the preview card ran off the right edge (grid column sized to the card), the sidebar collapse button showed on the phone where it does nothing, and the top bar squeezed Reset and Send back to 50px; now they wrap to a full row. Published at https://claude.ai/artifact/W2jC2aQozpzqUTx8aiTHex
 
-- [ ] G5: landed on main, so every cloud session reads it
+- [x] G5: landed on main, so every cloud session reads it
   CHECK: node .unlazy/tool-look/landed.mjs
   EXPECT: tool look on origin/main
   CWD: /home/user/Claude-Harness
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/Claude-Harness; path=cc6e0ca600c4/16 entries; EXPECT=matched; output-sha256=9628818b99a06c5a33c976d2ca17c3d83931fa9de3711816b25fa30aa4b021af; output-bytes=25
