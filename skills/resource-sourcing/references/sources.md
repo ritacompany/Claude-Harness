@@ -53,13 +53,16 @@ two or three phrasings each. Every link below was checked on 18 Nov 2026 (GitHub
 Repositories he flagged as worth remembering. Check each against the need before relying on it, the
 same as any other finalist.
 
-- https://github.com/storytold/craft-anything (flagged 13 Dec 2026): a Rust desktop app, CLI and
-  MCP server that studies an existing site, app or game, has a coding agent (Claude Code first)
-  rebuild it as a new project, then checks the rebuild against the original. 320 tools, MIT or
-  Apache 2.0, about 52k stars, early alpha by its own README. Not a skill. Fits when the job is
-  reverse engineering how a reference works, such as the layout rebuilds in the portfolio repo.
-  Installing a rebuilt project's dependencies runs code on the machine, so it goes through step 6.
-  Agent use: `craft-anything-cli mcp` serves its tools to an MCP client.
+- https://github.com/storytold/craft-anything (flagged 13 Dec 2026): ArtCraft's desktop app, one of
+  about twenty in their Craft suite, with a command line version. Give it a target (a website
+  address, an app, a game or a file, or nothing and a description) and a request such as "Recreate
+  this website". It studies the original, has Claude Code build a new project, then compares the
+  build with the original (websites at three screen widths) and refines it. Install it from the
+  Releases page; then `craft-anything-cli setup` adds its MCP server and a `craft-anything` skill to
+  Claude Code. It does not read Figma files: the repo never mentions Figma. MIT or Apache 2.0, early
+  alpha by its own README. Fits rebuilding a published site, such as the layout rebuilds in the
+  portfolio repo. Installing a rebuilt project's dependencies runs code on the machine, so it goes
+  through step 6.
 
 ## Signals to collect for each finalist
 
