@@ -11,9 +11,9 @@ instead of checking the work afterwards.
 
 | Hook | When | What happens |
 | --- | --- | --- |
-| `words.mjs` | Every message he sends | Files the message verbatim under the workstream it is about (`.claude/harness/words/<name>.md`, kept in git). While a chat is working in a workstream, it puts that kind of work's card back in view with the new message. |
-| `first-touch.mjs` | Before the first change to a workstream's files in a chat, and again after he says something new about it | Holds the change once and hands over the card for that kind of work, the sources to read first and his words (this chat's, then earlier chats'). The change goes through once the sources have been opened. |
-| `brief.mjs` | Before work is handed to another agent or chat | Holds a brief that does not carry his words verbatim, the words file and the sources. `node .claude/harness/bin/words.mjs <name>` prints the block to paste. A brief that owns no workstream says `Owns: none (<reason>)`. |
+| `words.mjs` | Every message he sends | Files the message verbatim under the workstream it is about (`.claude/harness/words/<name>.md`, kept in git). While a chat is working in a workstream, it puts that kind of work's card back in view with the new message. A message naming a workstream the chat has not opened yet gets one line on how its card arrives and what a brief for it carries. |
+| `first-touch.mjs` | When a file in a workstream (or one of its sources to read first) is read in a chat, and before every change to a workstream's files | The read brings the card for that kind of work, the sources to read first and his words (this chat's, then earlier chats'), alongside the read and without a block, so the change is composed with them in view. A change is held, with a short note naming the read that brings them, only when they have not arrived for what he has said so far or a source is still unopened. |
+| `brief.mjs` | Before work is handed to another agent or chat | Holds a brief that does not carry his words verbatim, the words file and the sources. The hold carries only what is missing, ready to paste; `node .claude/harness/bin/words.mjs <name>` prints the full block. A brief that owns no workstream says `Owns: none (<reason>)`. |
 
 Every hook gives way after three holds of the same thing in one chat, so it can never trap a chat,
 and lets everything through when the config is missing or broken. Each run is logged to

@@ -19,7 +19,7 @@ const s = JSON.parse(fs.readFileSync(path.join(t, ".claude/settings.json"), "utf
 check("installer prints KIT INSTALLED", /KIT INSTALLED/.test(i1.stdout) && /KIT INSTALLED/.test(i2.stdout));
 check("the project's own keys and hooks are kept", s.outputStyle === "Concise" && s.hooks.Stop[0].hooks[0].command === "echo mine" && s.hooks.PreToolUse[0].hooks[0].command === "echo guard");
 const cmds = JSON.stringify(s.hooks);
-check("a second install adds no duplicates", (cmds.match(/words\.mjs/g) || []).length === 1 && (cmds.match(/first-touch\.mjs/g) || []).length === 1 && (cmds.match(/brief\.mjs/g) || []).length === 1);
+check("a second install adds no duplicates", (cmds.match(/words\.mjs/g) || []).length === 1 && (cmds.match(/first-touch\.mjs/g) || []).length === 2 && (cmds.match(/brief\.mjs/g) || []).length === 1);
 check("settings were backed up first", fs.readdirSync(path.join(t, ".claude")).some(f => f.startsWith("settings.json.before-kit-")));
 check("the second run says it added nothing", /hooks added: 0/.test(i2.stdout));
 
@@ -51,47 +51,76 @@ check("system notifications are not filed as his words", !/SYSTEM NOTIFICATION/.
 words("keep it under 150 words please");
 check("a message naming nothing, before any work, goes to _unfiled", fs.readFileSync(path.join(t, ".claude/harness/words/_unfiled.md"), "utf8").includes("keep it under 150 words please"));
 
-// Delivery at the first change.
+// Delivery at the first change: the card arrives with a read, before the change is composed. The write
+// is the backstop and its hold is short. (Before 19 Dec the card came inside the hold.)
+const read = (file, session = S, trp = tr) => hook("first-touch.mjs", { hook_event_name: "PostToolUse", session_id: session, transcript_path: trp, tool_name: "Read", tool_input: { file_path: path.join(t, file) } });
+const ctx = r => { try { return JSON.parse(r.stdout).hookSpecificOutput.additionalContext || ""; } catch { return ""; } };
 const w0 = write("README.md");
 check("a change outside every workstream is never held", w0.status === 0);
+check("reading a file outside every workstream brings nothing", read("README.md").stdout === "");
 readTool("docs/AUDIENCE.md".replace("AUDIENCE", "NOTHING"));
 const w1 = write("essays/intro.md");
-check("the first change to a workstream is held", w1.status === 2);
-check("the hold carries the writing card", /Kind of work: writing/.test(w1.stderr) && /Name the reader/.test(w1.stderr));
-check("the hold carries his words verbatim, this chat's unfiled ones too", w1.stderr.includes(msg1) && w1.stderr.includes("keep it under 150 words please"));
-check("the hold names the unread source", /docs\/AUDIENCE\.md  \(not opened/.test(w1.stderr));
+check("planted: a first change with no read before it is still held", w1.status === 2);
+check("the hold is short and resends neither the card nor his words", w1.stderr.length < 400 && !/Kind of work/.test(w1.stderr) && !w1.stderr.includes(msg1) && /Read essays\/intro\.md|Read docs\/AUDIENCE\.md/.test(w1.stderr));
+check("the hold names the unread source", /not opened in this chat yet: docs\/AUDIENCE\.md/.test(w1.stderr));
+const r1 = read("essays/intro.md");
+check("reading a workstream file delivers the writing card, without a block", r1.status === 0 && /Kind of work: writing/.test(ctx(r1)) && /Name the reader/.test(ctx(r1)));
+check("the read carries his words verbatim, this chat's unfiled ones too", ctx(r1).includes(msg1) && ctx(r1).includes("keep it under 150 words please"));
+check("the read names the unread source", /docs\/AUDIENCE\.md  \(not opened/.test(ctx(r1)));
+check("a second read with nothing new brings nothing", read("essays/intro.md").stdout === "");
 const w2 = write("essays/intro.md");
-check("a source still unread keeps the change held", w2.status === 2);
+check("planted: a source still unread keeps the change held", w2.status === 2 && /docs\/AUDIENCE\.md/.test(w2.stderr) && !/Held:/.test(w2.stderr));
 readTool("docs/AUDIENCE.md");
 const w3 = write("essays/intro.md");
-check("once the source is read the change goes through", w3.status === 0);
+check("once the card has arrived and the source is read the change goes through", w3.status === 0);
 check("words moved from _unfiled do not count as new", write("essays/intro.md").status === 0);
-const w4 = write("essays/intro.md");
-check("later changes go through with nothing new", w4.status === 0);
+check("later changes go through with nothing new", write("essays/intro.md").status === 0);
 
-// New words while working: filed to the active workstream, card back in view, next change re-delivers.
+// New words while working: filed to the active workstream, card back in view with them at the prompt,
+// so the next change is not held to hand them over again.
 const msg2 = "actually make the opening about the scheduler, not about me";
 const p2 = words(msg2);
 check("a new message while working is filed to the active workstream", essayWords().includes(msg2));
 check("the prompt hook puts the card back in view", /Working in essay \(writing\)/.test(p2.stdout));
+check("the next change goes straight through: his new words came with the prompt", write("essays/intro.md").status === 0);
+// Words filed from somewhere else (another chat) still hold the change until a read hands them over.
+words("for the essay, the second paragraph names the scheduler", "sess-other00");
 const w5 = write("essays/intro.md");
-check("the next change is held once with the new words", w5.status === 2 && w5.stderr.includes(msg2));
-check("then goes through", write("essays/intro.md").status === 0);
+check("planted: words from another chat still hold the change", w5.status === 2 && /something new/.test(w5.stderr));
+const r5 = read("essays/intro.md");
+check("a read hands them over", ctx(r5).includes("the second paragraph names the scheduler"));
+check("then the change goes through", write("essays/intro.md").status === 0);
 
 // A different kind of work gets its own card.
-const b1 = write("app/index.html");
-check("a build workstream gets the build card", b1.status === 2 && /Kind of work: build/.test(b1.stderr) && /tool-defaults/.test(b1.stderr));
+const b0 = write("app/index.html");
+check("planted: a build workstream's first change is held", b0.status === 2);
+const b1 = read("app/index.html");
+check("a build workstream gets the build card on read", /Kind of work: build/.test(ctx(b1)) && /tool-defaults/.test(ctx(b1)));
 
 // Words from an earlier chat reach a new chat.
 const S2 = "sess-bbbbbbb";
-const n1 = write("essays/intro.md", S2);
-check("a new chat gets his words from earlier chats", n1.status === 2 && n1.stderr.includes(msg1) && /earlier chats/.test(n1.stderr));
+const n1 = read("essays/intro.md", S2);
+check("a new chat gets his words from earlier chats on read", n1.status === 0 && ctx(n1).includes(msg1) && /earlier chats/.test(ctx(n1)));
+const rf = read("docs/AUDIENCE.md", "sess-gggggggg");
+check("reading a read_first source delivers its workstream's card", /Kind of work: writing/.test(ctx(rf)));
 
 // Unfiled words handed to the first workstream do not cause a second hold.
 const S4 = "sess-fffffff";
 words("short and plain, no jargon", S4);
-check("the first hold moves this chat's unfiled words", write("essays/intro.md", S4).status === 2 && essayWords().includes("short and plain, no jargon"));
+check("the first read moves this chat's unfiled words", ctx(read("essays/intro.md", S4)).includes("short and plain, no jargon") && essayWords().includes("short and plain, no jargon"));
 check("and the next change goes straight through", write("essays/intro.md", S4).status === 0);
+
+// Without the read hook wired, opening the card and the words file by hand also counts.
+const tr5 = path.join(t, "manual.jsonl"); fs.writeFileSync(tr5, "");
+const S5 = "sess-hhhhhhh";
+const w6 = hook("first-touch.mjs", { session_id: S5, transcript_path: tr5, tool_name: "Write", tool_input: { file_path: path.join(t, "essays/intro.md"), content: "x" } });
+for (const f of [".claude/harness/modes/writing.md", ".claude/harness/words/essay.md", "docs/AUDIENCE.md"]) fs.appendFileSync(tr5, JSON.stringify({ type: "assistant", message: { content: [{ type: "tool_use", name: "Read", input: { file_path: path.join(t, f) } }] } }) + "\n");
+const w7 = hook("first-touch.mjs", { session_id: S5, transcript_path: tr5, tool_name: "Write", tool_input: { file_path: path.join(t, "essays/intro.md"), content: "x" } });
+check("planted: held before, then through once the card and words files were opened", w6.status === 2 && w7.status === 0);
+
+// Told before: naming a workstream the chat has not opened says how its card arrives and what a brief carries.
+const tell = words("next, the app counter needs a reset button", "sess-iiiiiii");
+check("the prompt tells how the card arrives before any change", /app: read a file in it before the first change/.test(tell.stdout) && /A brief for it carries his words/.test(tell.stdout));
 
 // Briefs.
 const brief = (prompt, session = S) => hook("brief.mjs", { session_id: session, tool_name: "Agent", tool_input: { prompt } });
@@ -99,6 +128,11 @@ const bb = brief("Write the essay intro in essays/intro.md, make it good.");
 check("a brief for the workstream without his words is held", bb.status === 2 && /not in the brief word for word/.test(bb.stderr));
 const pasted = (bb.stderr.split("----- begin -----\n")[1] || "").split("\n----- end -----")[0];
 check("the hold carries the block to paste, so no command is needed", pasted.includes(msg1) && pasted.includes("docs/AUDIENCE.md"));
+{ const J = "sess-jjjjjjj", mj = "for the essay keep every sentence under twenty words";
+  words(mj, J);
+  const hj = brief("Write the essay intro in essays/intro.md. His words: " + mj, J);
+  const pj = (hj.stderr.split("----- begin -----\n")[1] || "").split("\n----- end -----")[0];
+  check("the hold carries only what is missing", hj.status === 2 && pj.includes("docs/AUDIENCE.md") && !pj.includes(mj) && !pj.includes(msg1)); }
 check("a brief carrying the pasted block from the hold goes through", brief("Write the essay intro in essays/intro.md.\n\n" + pasted).status === 0);
 const block = spawnSync("node", [path.join(t, ".claude/harness/bin/words.mjs"), "essay"], { encoding: "utf8", env }).stdout;
 check("words.mjs prints a block with his words", block.includes(msg1) && block.includes(msg2));

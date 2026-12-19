@@ -1,7 +1,7 @@
 // Puts the kit into a project repo, where every session reaches it: on a computer and in the cloud.
 //   node kit/install.mjs <project dir>
 // Copies hooks, lib, modes and bin to <project>/.claude/harness/, keeps an existing workstreams.json
-// and words/, adds the three hooks to <project>/.claude/settings.json without touching its other
+// and words/, adds its hooks to <project>/.claude/settings.json without touching its other
 // keys or hooks (backup first, no duplicates on a second run). Prints KIT INSTALLED.
 // Hooks are read when a chat starts, so the kit works from the next new chat in that project.
 import fs from "node:fs";
@@ -38,6 +38,7 @@ const cmd = f => `node "$CLAUDE_PROJECT_DIR/.claude/harness/hooks/${f}"`;
 const want = [
   ["UserPromptSubmit", null, "words.mjs"],
   ["PreToolUse", "Write|Edit|MultiEdit|NotebookEdit", "first-touch.mjs"],
+  ["PostToolUse", "Read", "first-touch.mjs"],
   ["PreToolUse", "Agent|Task|Workflow|SendMessage|mcp__claude-code-remote__create_session|mcp__claude-code-remote__send_message", "brief.mjs"],
 ];
 let added = 0;
