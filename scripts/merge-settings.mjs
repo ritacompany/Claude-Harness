@@ -22,6 +22,8 @@ const ours = {
     { matcher: "Write|Edit|MultiEdit|NotebookEdit", hooks: [{ type: "command", command: `node ${H}/plugin/hooks/kit-relay.mjs" touch`, timeout: 10 }] },
     { matcher: "Agent|Task|Workflow|SendMessage", hooks: [{ type: "command", command: `node ${H}/plugin/hooks/kit-relay.mjs" brief`, timeout: 10 }] },
   ],
+  // Reading a file in a project's workstream brings its card before any change is composed.
+  PostToolUse: [{ matcher: "Read", hooks: [{ type: "command", command: `node ${H}/plugin/hooks/kit-relay.mjs" read`, timeout: 10 }] }],
   SessionStart: [{ matcher: "startup", hooks: [{ type: "command", command: `bash ${H}/hooks/auto-update.sh"` }] }],
   Stop: [{ hooks: [
     { type: "command", command: `node ${H}/hooks/turn-check.mjs"` },

@@ -1,7 +1,7 @@
 // PreToolUse on Agent, Task, Workflow, SendMessage (a follow up to an agent) and the cloud session tools. A brief that hands out work in a
 // workstream carries his words for it verbatim, so the worker makes the thing from what he said,
 // not from a summary. A brief that owns no workstream says "Owns: none (<reason>)".
-import { readInput, projectDir, loadConfig, workstreamsInText, wordsFor, rel, wordsFile, loadState, saveState, log, BLOCK_CAP, renderWords, namedByPath } from "../lib/core.mjs";
+import { readInput, projectDir, loadConfig, workstreamsInText, wordsFor, rel, wordsFile, loadState, saveState, log, BLOCK_CAP, namedByPath } from "../lib/core.mjs";
 import path from "node:path";
 
 const input = readInput();
@@ -27,14 +27,16 @@ const nb = norm(brief);
 const followUp = input.tool_name === "SendMessage";
 const handed = new Set(st.handed || []);
 const problems = [];
+const toPaste = {};
 for (const w of named) {
   const f = wordsFor(proj, w, session, 0);
   const file = rel(proj, wordsFile(proj, w.name));
   const missingWords = f.mine.filter(e => norm(e.text).split(" ").length >= 3 && !nb.includes(norm(e.text)) && !(followUp && handed.has(e.text)));
+  toPaste[w.name] = { words: missingWords, file: false, sources: [] };
   if (missingWords.length) problems.push(`${w.name}: ${missingWords.length} of his messages in this chat are not in the brief word for word.`);
   if (followUp) continue;
-  if (f.total > f.mine.length && !brief.includes(file)) problems.push(`${w.name}: the brief does not point the worker at ${file}, where his earlier words are.`);
-  for (const src of w.read_first || []) if (!brief.includes(src)) problems.push(`${w.name}: the brief does not name ${src}, which this work reads first.`);
+  if (f.total > f.mine.length && !brief.includes(file)) { problems.push(`${w.name}: the brief does not point the worker at ${file}, where his earlier words are.`); toPaste[w.name].file = true; }
+  for (const src of w.read_first || []) if (!brief.includes(src)) { problems.push(`${w.name}: the brief does not name ${src}, which this work reads first.`); toPaste[w.name].sources.push(src); }
 }
 if (!problems.length) {
   for (const w of named) for (const e of wordsFor(proj, w, session, 0).mine) handed.add(e.text);
@@ -55,13 +57,17 @@ log(proj, { hook: "brief", session, outcome: "held", problems });
 // The block to paste goes in the hold itself, so a chat that cannot run commands is not stuck.
 const opened = process.env.KIT_OPENED && path.resolve(process.env.KIT_OPENED) !== path.resolve(proj);
 const show = f => opened ? path.join(proj, f) : f;
-const blocks = named.map(w => [
-  `Workstream: ${w.name} (${w.mode})`,
-  `All of his words on it: ${show(rel(proj, wordsFile(proj, w.name)))}`,
-  ...((w.read_first || []).length ? ["Read first: " + w.read_first.map(show).join(", ")] : []),
-  "",
-  renderWords(proj, w, session),
-].join("\n"));
+// Only what is missing goes in the block: the brief already carries the rest, and the hold is not the
+// place to resend every earlier word (19 Dec). Pasting it as it is makes the brief pass.
+const blocks = named.filter(w => toPaste[w.name].words.length || toPaste[w.name].file || toPaste[w.name].sources.length).map(w => {
+  const t = toPaste[w.name];
+  return [
+    `Workstream: ${w.name} (${w.mode})`,
+    `All of his words on it: ${show(rel(proj, wordsFile(proj, w.name)))}`,
+    ...(t.sources.length ? ["Read first: " + t.sources.map(show).join(", ")] : []),
+    ...(t.words.length ? ["His words in this chat, verbatim:", ...t.words.map(e => "> " + e.text.replace(/\n/g, "\n> "))] : []),
+  ].join("\n");
+});
 process.stderr.write([
   "Held: this brief hands out work without his words.",
   ...problems.map(p => "- " + p),
