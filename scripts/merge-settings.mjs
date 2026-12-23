@@ -21,6 +21,9 @@ const ours = {
     // The project kit, for chats opened outside the project that carries it (kit-relay.mjs).
     { matcher: "Write|Edit|MultiEdit|NotebookEdit", hooks: [{ type: "command", command: `node ${H}/plugin/hooks/kit-relay.mjs" touch`, timeout: 10 }] },
     { matcher: "Agent|Task|Workflow|SendMessage", hooks: [{ type: "command", command: `node ${H}/plugin/hooks/kit-relay.mjs" brief`, timeout: 10 }] },
+    // The FLORA rule. The first entry fails shut: if the gate cannot run, FLORA stays closed.
+    { matcher: "mcp__.*[Ff][Ll][Oo][Rr][Aa].*", hooks: [{ type: "command", command: `node ${H}/flora-gate/hooks/flora-gate.mjs" || exit 2`, timeout: 10, onFailure: "block" }] },
+    { matcher: "Bash|WebFetch|mcp__apps__call_widget_tool", hooks: [{ type: "command", command: `node ${H}/flora-gate/hooks/flora-gate.mjs"`, timeout: 10 }] },
   ],
   SessionStart: [{ matcher: "startup", hooks: [{ type: "command", command: `bash ${H}/hooks/auto-update.sh"` }] }],
   Stop: [{ hooks: [

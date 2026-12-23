@@ -51,6 +51,11 @@ deck or a doc, run the humanizer skill's full pass on it (draft, audit, final), 
 - Before anything reaches me, check it against everything I asked: nothing missed, nothing claimed
   that was not done. If something cannot pass, say which and why in one line.
 
+## FLORA
+
+Never open, read, run or generate anything in FLORA unless I ask for it in that chat. Any generation
+also needs a dollar quote and my yes first.
+
 ## Handoffs
 
 A long piece of work has one lead chat at a time and keeps its state in the project's `LEDGER.md`
