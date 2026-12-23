@@ -89,6 +89,13 @@ deck or a doc, run the humanizer skill's full pass on it (draft, audit, final), 
   that chat.
 - Nothing runs more than an hour without me seeing a result or one line on what is taking time.
 
+## FLORA
+<!-- rule: flora | surfaces: all | match: anything in flora; dollar quote -->
+<!-- why: it is his paid account and his own space; a session went in unasked on 23 Dec 2026. -->
+
+Never open, read, run or generate anything in FLORA unless I ask for it in that chat. Any generation
+also needs a dollar quote and my yes first.
+
 ## Agents
 <!-- rule: agents | surfaces: code | match: launch together; names its model; weekly usage -->
 
@@ -145,7 +152,8 @@ and at each park; nothing it finds changes until I approve. Removed rules go to 
 <!-- rule: hooks | surfaces: code | match: hooks check the dash -->
 
 On a computer, hooks check the dash, Oxford comma, footer and nothing unasked rules at the end of
-each turn, unlazy's gates before a done claim and the weekly usage guard. Everything else here is
+each turn, unlazy's gates before a done claim and the weekly usage guard. The FLORA gate also runs in
+cloud sessions, from the account plugin. Everything else here is
 judgment: hold it without a hook watching.
 
 ## Reviewing a setup

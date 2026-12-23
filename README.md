@@ -20,6 +20,7 @@ checks, replay set and product facts in its own repo).
 | `scripts/skill-zip.sh` | Zips skills as whole folders (tests left out) for upload to claude.ai: one by name, or all with no name |
 | `hooks/usage-guard.sh` | At 75% of the weekly limit it tells Claude to wrap up; at 85% it refuses to start agents or workflows |
 | `hooks/turn-check.mjs` | At the end of each turn, blocks a reply with a dash, an Oxford comma or no footer, and one that started a scheduled task, reminder or PR watch nobody asked for in that chat |
+| `flora-gate/` | Refuses every FLORA call until I ask for FLORA in that chat, then waits for my click. A plugin, so it also reaches cloud sessions; `install.sh` sets the same hook on a computer |
 | `hooks/unlazy-stop.sh` | Runs unlazy's own check, which refuses a done claim while gates are unmet |
 | `plugin/hooks/kit-relay.mjs` | On a computer, runs a project's kit hooks for a chat opened outside that project (home folder, parent folder, another repo), so his words and the card still arrive. Stands aside when the chat was opened in the project itself |
 | `hooks/auto-update.sh` | At session start, at most once an hour, pulls the latest harness in the background and reinstalls when it changed |
@@ -59,7 +60,12 @@ hook catches it, and plant clean replies (including two real false alarms) and c
 Written only: deciding, holding a position, plain words, checking before sending, handoffs and
 agents in one batch. These need judgment, so no script can hold them.
 
-In cloud sessions none of the personal hooks run. A project that needs these checks there keeps
+The FLORA gate (`flora-gate/`) is enforced on a computer by the install script, and in cloud sessions
+by the plugin once it is on that claude.ai account. It does not cover plain claude.ai chat, which runs
+no hooks: there, set FLORA's tools to need approval, or disconnect it, in the connector settings.
+`node tests/flora-gate-cases.mjs` plants each case and prints `FLORA GATE OK`.
+
+In cloud sessions none of the other personal hooks run. A project that needs these checks there keeps
 them in its own repo; Mondai does. When a project runs its own turn check or unlazy hook, the
 harness versions stand aside so nothing runs twice.
 
@@ -103,6 +109,9 @@ On each of the two accounts:
 2. Preferences: run `node scripts/build-preferences.mjs --stdout` and paste the text over the
    account preferences. Do it again whenever a section marked `surfaces: all` in `CLAUDE.md`
    changes; `node scripts/build-preferences.mjs --check` says when.
+
+3. FLORA gate: save the `flora-gate/` folder as a plugin on the account and turn it on. It takes
+   effect in sessions started after that.
 
 ## Set up cloud environments
 

@@ -1,0 +1,5 @@
+{
+ "name": "flora-gate",
+ "version": "0.1.0",
+ "description": "Blocks every FLORA call until he asks for FLORA in that chat, then shows him a prompt before anything opens, changes or spends."
+}
