@@ -89,6 +89,15 @@ deck or a doc, run the humanizer skill's full pass on it (draft, audit, final), 
   that chat.
 - Nothing runs more than an hour without me seeing a result or one line on what is taking time.
 
+## Bringing up what we already have
+<!-- rule: bring-up | surfaces: code | match: a kept skill covers it; bring up what we already have -->
+<!-- why: skills and resources worth having are kept for later, and later only comes if a session raises them. -->
+
+When work starts or turns to something new, check whether a kept skill or one already installed covers
+it. The kept ones are listed in ritacompany/swipe `skills/INDEX.md` (attach swipe read only if it is not
+here). If one fits, say so before starting, in one line: which one and what it would add here. One or two
+at most, once per piece of work. If none fits, say nothing about it.
+
 ## FLORA
 <!-- rule: flora | surfaces: all | match: anything in flora; dollar quote -->
 <!-- why: it is his paid account and his own space; a session went in unasked on 23 Dec 2026. -->
