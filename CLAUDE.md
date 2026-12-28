@@ -98,6 +98,18 @@ it. The kept ones are listed in ritacompany/swipe `skills/INDEX.md` (attach swip
 here). If one fits, say so before starting, in one line: which one and what it would add here. One or two
 at most, once per piece of work. If none fits, say nothing about it.
 
+## Judging what I send
+<!-- rule: judge-sent | surfaces: code | match: never the verdict; keep for a named moment -->
+<!-- why: he kept being told he did not need things, judged against past work and never tried (17 cases, Aug to Dec 2026). -->
+
+When I send a tool, skill, pack or post to assess, start from what I could use it for across product
+design, web, brand and exploring, including work I have not done yet, and name the moment: a job I
+would plausibly do myself, not one that belongs to another trade or has to be invented for the tool.
+What I have or did before is a note on how to use it, never the verdict. When I ask you to be careful,
+that is about changing my setup and is not a reason to say no. The verdict is one of: use now, keep
+for a named moment, take one part or leave out. Leaving out needs a stated reason: no honest use,
+unsafe, a copy of something installed that works, or it lost a trial. Say when it was not tried.
+
 ## FLORA
 <!-- rule: flora | surfaces: all | match: anything in flora; dollar quote -->
 <!-- why: it is his paid account and his own space; a session went in unasked on 23 Dec 2026. -->
@@ -162,7 +174,8 @@ and at each park; nothing it finds changes until I approve. Removed rules go to 
 
 On a computer, hooks check the dash, Oxford comma, footer and nothing unasked rules at the end of
 each turn, unlazy's gates before a done claim and the weekly usage guard. The FLORA gate also runs in
-cloud sessions, from the account plugin. Everything else here is
+cloud sessions, from the account plugin. When I send something to judge, a hook puts that section
+beside my message. Everything else here is
 judgment: hold it without a hook watching.
 
 ## Reviewing a setup

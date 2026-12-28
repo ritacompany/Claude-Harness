@@ -28,6 +28,9 @@ check "the claim verifier agent is linked" '[ -L "$t/.claude/agents/claim-verifi
 check "his settings keys and hooks are kept" 'node -e "const s=require(process.argv[1]);process.exit(s.theme===\"dark\"&&s.hooks.Stop[0].hooks[0].command===\"echo mine\"?0:1)" "$S"'
 check "a second install adds no duplicate hooks" 'node -e "const s=require(process.argv[1]);process.exit(s.hooks.PreToolUse.length===5&&JSON.stringify(s.hooks).split(\"flora-gate.mjs\").length===3&&s.hooks.UserPromptSubmit.length===1&&JSON.stringify(s.hooks).split(\"kit-relay.mjs\").length===4?0:1)" "$S"'
 check "the turn check and unlazy run once each at the stop" 'node -e "const s=require(process.argv[1]);const c=s.hooks.Stop.flatMap(e=>e.hooks.map(h=>h.command)).join(\"\\n\");process.exit((c.match(/turn-check.mjs/g)||[]).length===1&&(c.match(/unlazy-stop.sh/g)||[]).length===1?0:1)" "$S"'
+cmd_assess=$(node -e 'const s=require(process.argv[1]);console.log((s.hooks.UserPromptSubmit.flatMap(e=>e.hooks).find(h=>/assess-sent/.test(h.command))||{}).command||"false")' "$S")
+check "sending something to judge brings its rule, as installed" 'echo "{\"prompt\":\"how about this skill https://example.com\"}" | bash -c "$cmd_assess" | grep -q "never the verdict"'
+check "an ordinary message brings nothing" '[ -z "$(echo "{\"prompt\":\"fix the padding\"}" | bash -c "$cmd_assess")" ]'
 check "settings were backed up first" 'ls "$t/.claude/" | grep -q "settings.json.before-harness-"'
 check "the status line is set" 'node -e "const s=require(process.argv[1]);process.exit(String(s.statusLine&&s.statusLine.command).includes(\"usage-statusline\")?0:1)" "$S"'
 
