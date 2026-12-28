@@ -15,6 +15,7 @@ const ours = {
   UserPromptSubmit: [{ hooks: [
     { type: "command", command: `bash ${H}/hooks/usage-guard.sh" prompt` },
     { type: "command", command: `node ${H}/plugin/hooks/kit-relay.mjs" prompt`, timeout: 10 },
+    { type: "command", command: `node ${H}/hooks/assess-sent.mjs"`, timeout: 5 },
   ] }],
   PreToolUse: [
     { matcher: "Agent|Task|Workflow", hooks: [{ type: "command", command: `bash ${H}/hooks/usage-guard.sh" tool` }] },
