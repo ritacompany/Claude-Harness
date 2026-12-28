@@ -175,6 +175,8 @@ the content area; the chrome around it stays the starter's.
   see, not the code. (E1380, E1398, E1512, E2745, E2829, E2641)
 - Run the "How to check it" line of every taste entry applied in step 4 and fix what fails.
   (E2956)
+- Have two fresh testers use it in a real browser, after a code review, whenever it is new or how it
+  works has changed: `references/fresh-testers.md`. Your own checks passing does not replace them.
 - Tick every item on the running list; build anything missing.
   (E0049, E0517, E0562, E1993, E2116, E2153, E2625, E2755, E2886)
 - End by saying in one line what is finished and whether anything is left that is ours to do.
