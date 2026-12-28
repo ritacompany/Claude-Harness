@@ -15,6 +15,11 @@ bash "$here/install.sh" >"$t/out1" 2>&1
 bash "$here/install.sh" >"$t/out2" 2>&1
 S="$t/.claude/settings.json"
 
+# Auto update runs install.sh through the ~/.claude link; that once pointed the link at itself.
+bash "$t/.claude/claude-harness/install.sh" >"$t/out3" 2>&1
+check "install run through the link keeps the link on the repo" '[ "$(cd "$t/.claude/claude-harness" && pwd -P)" = "$(cd "$here" && pwd -P)" ] && [ -r "$t/.claude/CLAUDE.md" ]'
+check "no literal * skill link is left behind" '[ ! -L "$t/.claude/skills/*" ]'
+
 check "CLAUDE.md is linked to the repo" '[ "$(readlink "$t/.claude/CLAUDE.md")" = "$here/CLAUDE.md" ]'
 check "his own CLAUDE.md was moved aside, not lost" 'grep -q "my own rules" "$t/.claude/CLAUDE.md.before-harness"'
 check "a skill he already has is not replaced" '[ ! -L "$t/.claude/skills/humanizer" ] && grep -q "skipped skill: humanizer" "$t/out1"'
