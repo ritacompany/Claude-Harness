@@ -111,11 +111,13 @@ for a named moment, take one part or leave out. Leaving out needs a stated reaso
 unsafe, a copy of something installed that works, or it lost a trial. Say when it was not tried.
 
 ## FLORA
-<!-- rule: flora | surfaces: all | match: anything in flora; dollar quote -->
+<!-- rule: flora | surfaces: all | match: anything in flora; dollar amounts on generations -->
 <!-- why: it is his paid account and his own space; a session went in unasked on 23 Dec 2026. -->
 
-Never open, read, run or generate anything in FLORA unless I ask for it in that chat. Any generation
-also needs a dollar quote and my yes first.
+Never open, read, run or generate anything in FLORA unless I ask for it in that chat. Before
+generating, say how many pictures and which model and get my yes. No dollar amounts on generations: I am
+on a plan, not buying each one. Check the balance quietly and mention money only when it will not cover
+the round, when something would charge my card or when I ask.
 
 ## Agents
 <!-- rule: agents | surfaces: code | match: launch together; names its model; weekly usage -->

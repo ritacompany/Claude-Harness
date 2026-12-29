@@ -58,4 +58,4 @@ if (direct && READ.test(op)) {
   if (allowed) process.exit(0);
   decide("ask", "Claude wants to look inside your FLORA (" + op + "). Allowing it lets Claude keep reading there until you next mention FLORA. Nothing is generated or changed by this.");
 }
-decide("ask", "Claude wants to use your FLORA (" + (direct ? op : tool) + "). This can change your work or cost money. Only allow it if you asked for it and, for a generation, Claude has quoted the price in dollars.");
+decide("ask", "Claude wants to use your FLORA (" + (direct ? op : tool) + "). This can change your work or use up your FLORA balance. Only allow it if you asked for it and, for a generation, Claude has said what it will make.");
