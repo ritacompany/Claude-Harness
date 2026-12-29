@@ -20,8 +20,9 @@ ritacompany/portfolio.
    the same fonts he sees and none of the source. Never point a tester at his live page, where his own work is.
 3. Write the brief: what the tool is for, each control in one line, what must survive a reload, and his own
    words asking for it. Leave out how it is built, what you checked and what you suspect.
-4. Launch both testers together, on Sonnet, each with the prompt below and its own role. A run takes about
-   15 to 25 minutes.
+4. Launch both testers together, on the main model, each with the prompt below and its own role. Judging what is
+   broken is judgment work, and the trial ran on the main model; a smaller one has not been tried. A run takes
+   about 15 to 25 minutes.
 5. Repeat every fault they report yourself. Fix the real ones and add each to the tool's own checks, so it
    stays fixed. If a fix changed how the tool works, send one fresh tester through that part again.
 6. Tell him in one line what they found and what is left. If they could not run, say so; never call a tool
