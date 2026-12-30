@@ -110,7 +110,7 @@ if (part === "migration") {
   }
   console.log(`ZIPS OK (${Object.keys(need).length} skills)`);
 } else if (part === "copy") {
-  const files = ["CLAUDE.md", "README.md", "retired.md", "tidy-keep.txt", "preferences/claude-ai.md", "preferences/MIGRATION.md", "skills/tidy/SKILL.md", "skills/resource-sourcing/references/sources.md", "research/hygiene/BUILD-GATES.md"];
+  const files = ["CLAUDE.md", "README.md", "retired.md", "tidy-keep.txt", "preferences/claude-ai.md", "preferences/MIGRATION.md", "skills/tidy/SKILL.md", "skills/miss-nothing/SKILL.md", "agents/asks-judge.md", "skills/resource-sourcing/references/sources.md", "research/hygiene/BUILD-GATES.md"];
   const W = "(?!(?:and|or)\\b)[\\w'-]+";
   const oxford = new RegExp("\\b" + W + "(?: " + W + ")?, " + W + "(?: " + W + ")?, (?:and|or) [\\w'-]");
   const dash = /[–—]|[\w,)]--[\w(]|[\w,)] -- [\w(]/;
