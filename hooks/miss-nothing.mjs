@@ -15,12 +15,14 @@ const ways = [
   /\b(list|checklist|inventory)\b.{0,30}\b(everything|all|every thing|each thing)\b.{0,20}\bi('ve| have)? (said|asked|sent|mentioned|told|wanted)\b/i,
   /\b(did|do|have|make sure|sure) you (get|got|have|catch|caught|cover|covered) (everything|all of (it|that|this))\b/i,
   /\byou know what to do\b/i,
+  /\b(you know|follow|use|do|run|apply|go with|same as|with) (our|my) (\w+ )?(process|checks?|checklist|routine)\b/i,
+  /\b(do|run|follow|use) the usual( (process|checks?|checklist|routine))?\b/i,
 ];
 export function wants(prompt) {
   const raw = String(prompt || "").trim();
   if (!raw || /^<(task-notification|side-sessions-event|ci-monitor-event|local-command|command-)/.test(raw)) return false;
   const p = raw.replace(/<pasted_content\b[^>]*>[\s\S]*?<\/pasted_content[^>]*>/g, " ").replace(/’/g, "'") // what he pasted is not him asking
-    .replace(/\b(like|you know(?! what)|um+|uh+|kind of|sort of)\b,?/gi, " ").replace(/\s+/g, " ").trim();
+    .replace(/\b(like|you know(?! (what|our|my)\b)|um+|uh+|kind of|sort of)\b,?/gi, " ").replace(/\s+/g, " ").trim();
   return p.split(" ").length >= LONG || ways.some((r) => r.test(p));
 }
 const self = fileURLToPath(import.meta.url);

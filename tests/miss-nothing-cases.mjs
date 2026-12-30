@@ -74,8 +74,8 @@ fs.rmSync(t, { recursive: true });
 
 // The hook: his own ways of saying it, and none on ordinary messages
 for (const p of ["miss nothing", "make sure nothing is missed", "go through my message and make sure nothing gets missed", "please don't miss anything", "make a detailed list of everything I said",
-  "you know what to do", "and like you know what to do ok", "did you get everything?", "go through my messages", "make sure you don’t forget anything", dictated.repeat(4)]) ok("starts: " + p.slice(0, 60), wants(p));
-for (const p of ["fix the padding on section 2", "the image is missing on mobile", "nothing works on this page", "go through the design and check the spacing", "list all the colours", "", "<task-notification>nothing was missed</task-notification>",
+  "you know what to do", "and like you know what to do ok", "did you get everything?", "you know our process", "and like you know our process for checking this", "do the usual checks", "run our usual process", "go through my messages", "make sure you don’t forget anything", dictated.repeat(4)]) ok("starts: " + p.slice(0, 60), wants(p));
+for (const p of ["fix the padding on section 2", "the image is missing on mobile", "nothing works on this page", "go through the design and check the spacing", "list all the colours", "write a page about our process", "the checkout process is slow", "", "<task-notification>nothing was missed</task-notification>",
   `fix this <pasted_content id="1">${"word ".repeat(400)} miss nothing</pasted_content>`]) ok("quiet: " + p.slice(0, 60), !wants(p));
 if (bad) process.exit(1);
 console.log("MISS NOTHING OK");

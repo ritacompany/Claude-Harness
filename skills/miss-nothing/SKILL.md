@@ -1,6 +1,6 @@
 ---
 name: miss-nothing
-description: Turns his long or dictated messages into a complete list of asks, checked against his exact words, splits it between chats when needed and has a fresh agent confirm nothing was missed. Use when he says it in any wording, such as miss nothing, make sure nothing is missed, don't miss anything, go through my messages, make a list of everything I said, did you get everything or you know what to do; and without being asked when a message runs to about 300 words or holds several separate things to do. Not for one small fix or a single question.
+description: Turns his long or dictated messages into a complete list of asks, checked against his exact words, splits it between chats when needed and has a fresh agent confirm nothing was missed. Use when he says it in any wording, such as miss nothing, make sure nothing is missed, don't miss anything, go through my messages, make a list of everything I said, did you get everything, you know what to do, you know our process or do the usual checks; and without being asked when a message runs to about 300 words or holds several separate things to do. Not for one small fix or a single question.
 ---
 
 # Miss nothing

@@ -22,7 +22,7 @@ Scope (his words, 30 Dec 2026): "if I could just say something simple and it wou
 - [x] G4: the rules file, preferences, zips and copy checks still pass
   CHECK: cd ../.. && for p in claudemd preferences skills zips copy; do node tests/hygiene-build-checks.mjs $p || exit 1; done; echo HYGIENE OK
   EXPECT: HYGIENE OK
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/claude-harness/.unlazy/miss-nothing; path=b56771522cfc/16 entries; EXPECT=matched; output-sha256=eb4c9d5fa0f1e73a5531c1f20507ad4db5cba62baa41835d1a6f6576f8e638f2; output-bytes=148
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/claude-harness/.unlazy/miss-nothing; path=b56771522cfc/16 entries; EXPECT=matched; output-sha256=486a84601f6bf8de7216fe6ac783d0b03d0e87236c9581c51b3cf49628743d1e; output-bytes=148
 
 - [x] G5: run on his real dictated messages, kept out of this public repo, every message splits into short pieces with no word lost, and a fresh reader finds asks a deliberately thin list left out
   EVIDENCE: 30 Dec 2026: 44 of his messages (13,973 words) cut with no word lost and no piece over 28 words; the longest single "sentence" before was 756 words. On his messages in this chat, a list with 6 asks left out or bent passed the script and the fresh reader named all of them. On my own careful list it found two I had missed. The messages stay out of this repo because it is public.
