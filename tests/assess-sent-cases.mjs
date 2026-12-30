@@ -9,11 +9,14 @@ const yes = [
   "WOULD THIS IMPROVE MY OUTPUT? https://example.com",
   "I saw this repo, can you figure out how we could like fit this into our workflow",
   "tell me how useful you think these skills are for the work I do",
+  "here's a repo, thoughts?",
+  "check out this skill https://example.com",
   "someone posted these tools, I wanted to know if these would work",
 ];
 const no = [
   "fix the padding on section 2",
   "commit this and open a pull request",
+  "what do you think of the new headline",
   "make the headline smaller and move the image left",
   "<task-notification>a skill finished, would this work</task-notification>",
   "",

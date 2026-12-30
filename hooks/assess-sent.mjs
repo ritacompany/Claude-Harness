@@ -16,6 +16,7 @@ const judge = [
   /\b(is|are) (this|it|that|these|they|there) (any good|an option)\b|\bany other options\b|\bthinking about (trying|getting|using)\b/i,
   /\broom to grow\b|\b(put|add|save|keep) (this|these|it|them)\b.{0,30}\b(memory|knowledge base|setup|workflow|process|system)\b/i,
   /\b(how|what) about (this|these|it)\b/i,
+  /\b(any |your )?(thoughts|opinions?)( on (this|these|it|them))?\s*\?|\bwhat do you think\b|\bcheck (this|these) out\b|\bcheck out (this|these)\b/i,
   /\b(do|does|if) (we|i) (already )?(have|need) (this|these|it)\b/i,
 ];
 
@@ -27,9 +28,9 @@ export function matches(prompt) {
   return thing.test(p) && judge.some((r) => r.test(p));
 }
 
-export function rule(file) {
+export function rule(file, heading = "Judging what I send") {
   try {
-    const m = fs.readFileSync(file, "utf8").match(/^## Judging what I send\n([\s\S]*?)(?=^## |(?![\s\S]))/m);
+    const m = fs.readFileSync(file, "utf8").match(new RegExp(`^## ${heading}\\n([\\s\\S]*?)(?=^## |(?![\\s\\S]))`, "m"));
     return m ? m[1].replace(/<!--[\s\S]*?-->/g, "").replace(/\s+/g, " ").trim() : "";
   } catch { return ""; }
 }

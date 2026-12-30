@@ -30,6 +30,9 @@ check "a second install adds no duplicate hooks" 'node -e "const s=require(proce
 check "the turn check and unlazy run once each at the stop" 'node -e "const s=require(process.argv[1]);const c=s.hooks.Stop.flatMap(e=>e.hooks.map(h=>h.command)).join(\"\\n\");process.exit((c.match(/turn-check.mjs/g)||[]).length===1&&(c.match(/unlazy-stop.sh/g)||[]).length===1?0:1)" "$S"'
 cmd_assess=$(node -e 'const s=require(process.argv[1]);console.log((s.hooks.UserPromptSubmit.flatMap(e=>e.hooks).find(h=>/assess-sent/.test(h.command))||{}).command||"false")' "$S")
 check "sending something to judge brings its rule, as installed" 'echo "{\"prompt\":\"how about this skill https://example.com\"}" | bash -c "$cmd_assess" | grep -q "never the verdict"'
+cmd_miss=$(node -e 'const s=require(process.argv[1]);console.log((s.hooks.UserPromptSubmit.flatMap(e=>e.hooks).find(h=>/miss-nothing/.test(h.command))||{}).command||"false")' "$S")
+check "asking that nothing be missed brings its rule, as installed" 'echo "{\"prompt\":\"make sure nothing gets missed\"}" | bash -c "$cmd_miss" | grep -q "miss-nothing skill"'
+check "the asks judge and the miss nothing skill are linked" '[ -L "$t/.claude/agents/asks-judge.md" ] && [ -L "$t/.claude/skills/miss-nothing" ]'
 check "an ordinary message brings nothing" '[ -z "$(echo "{\"prompt\":\"fix the padding\"}" | bash -c "$cmd_assess")" ]'
 check "settings were backed up first" 'ls "$t/.claude/" | grep -q "settings.json.before-harness-"'
 check "the status line is set" 'node -e "const s=require(process.argv[1]);process.exit(String(s.statusLine&&s.statusLine.command).includes(\"usage-statusline\")?0:1)" "$S"'

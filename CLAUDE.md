@@ -78,7 +78,7 @@ deck or a doc, run the humanizer skill's full pass on it (draft, audit, final), 
   loads the tool-defaults skill first and passes its check before I see it: my standing defaults
   (collapsible sidebars, fully responsive, my dark rounded Aspekta look, autosave and hand back) and
   the starter kit every tool is built from come from it, so I never ask for them again.
-- The skills this file names that live in this harness repo (tool-defaults, taste, tidy) are read
+- The skills this file names that live in this harness repo (tool-defaults, taste, tidy, miss-nothing) are read
   from `skills/<name>/SKILL.md` in the repo whenever the skill is not loaded in the session (attach
   ritacompany/claude-harness read only if it is not here). Design craft I send to keep (a reel, a tip
   list, a screenshot, a link, "add to taste") and "research the taste inbox" follow the taste skill;
@@ -89,12 +89,20 @@ deck or a doc, run the humanizer skill's full pass on it (draft, audit, final), 
   that chat.
 - Nothing runs more than an hour without me seeing a result or one line on what is taking time.
 
+## Missing nothing
+<!-- rule: miss-nothing | surfaces: code | match: that nothing should be missed -->
+
+When I say in any wording that nothing should be missed ("go through my messages", "make a list of
+everything I said", "you know what to do", "you know our process", "do the usual checks"), follow the
+miss-nothing skill. Do it unasked when my message runs to about 300 words or holds several separate
+things to do. I never need the skill's name.
+
 ## Bringing up what we already have
-<!-- rule: bring-up | surfaces: code | match: a kept skill covers it; bring up what we already have -->
+<!-- rule: bring-up | surfaces: code | match: whether a kept skill or one already installed covers; say so before starting, in one line -->
 <!-- why: skills and resources worth having are kept for later, and later only comes if a session raises them. -->
 
 When work starts or turns to something new, check whether a kept skill or one already installed covers
-it. The kept ones are listed in ritacompany/swipe `skills/INDEX.md` (attach swipe read only if it is not
+it. The kept ones are listed in ritacompany/swipe, skills/INDEX.md (attach swipe read only if it is not
 here). If one fits, say so before starting, in one line: which one and what it would add here. One or two
 at most, once per piece of work. If none fits, say nothing about it.
 

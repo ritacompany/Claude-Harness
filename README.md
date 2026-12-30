@@ -14,6 +14,7 @@ checks, replay set and product facts in its own repo).
 | `skills/humanizer` | Strips the signs of AI writing from copy (MIT) |
 | `skills/resource-sourcing` | Searches for an existing skill, plugin or tool before anything is built |
 | `skills/tool-defaults` | My standing defaults for every tool, board, canvas, editor, prototype, dashboard, deck or page built for me, written from 2,956 of my own quotes, with one short file per tool type, `starter/` (the look and behaviour every tool is built from: the Swipe library look in Aspekta, collapsing sides, autosave, send back) and `scripts/tool-check.mjs`, which loads a page at five widths and fails on sideways scroll, a sidebar that cannot collapse, inner scroll boxes, tiny text, a light page, unsaved controls, dashes and missing titles |
+| `skills/miss-nothing` | Copies his messages word for word, cuts dictation into short numbered pieces and fails until each one is held by an ask, then a fresh agent (`agents/asks-judge.md`) reads for anything missed. Starts from any wording, or by itself on a long message (`hooks/miss-nothing.mjs` on a computer, the rule in `CLAUDE.md` in the cloud) |
 | `skills/taste` | The taste skill. The library itself (researched design rules, techniques, terms and textures with my verdicts) lives in the private ritacompany/swipe, with the Instagram capture route and the layouts workstream |
 | `skills/tidy` | Reports duplicate, drifted and dead rules and overlapping skills without changing anything, then applies only the fixes I approve |
 | `retired.md`, `tidy-keep.txt` | Where removed rules wait two weeks before deletion, and the restatements kept on purpose |
@@ -150,6 +151,7 @@ prints `TURN CASES OK`. `bash tests/auto-update-test.sh` checks the self update 
 remote and prints `AUTO UPDATE OK`. `bash tests/cloud-setup-test.sh` runs the printed cloud setup
 script with a working and a failing fetch and prints `CLOUD SETUP OK`. `node tests/tidy-cases.mjs`
 plants each kind of mess for the tidy inventory and prints `TIDY CASES OK`.
+`node tests/miss-nothing-cases.mjs` plants lost words, vague rows and thin briefs and prints `MISS NOTHING OK`.
 `node scripts/build-preferences.mjs --check` fails when the preferences need rebuilding.
 
 ## Why we built it rather than adopting a base
