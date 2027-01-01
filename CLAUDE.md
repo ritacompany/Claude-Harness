@@ -93,9 +93,9 @@ deck or a doc, run the humanizer skill's full pass on it (draft, audit, final), 
 <!-- rule: miss-nothing | surfaces: code | match: that nothing should be missed -->
 
 When I say in any wording that nothing should be missed ("go through my messages", "make a list of
-everything I said", "you know what to do", "you know our process", "do the usual checks"), follow the
-miss-nothing skill. Do it unasked when my message runs to about 300 words or holds several separate
-things to do. I never need the skill's name.
+everything I said", "you know what to do", "use our checklist"), follow the miss-nothing skill. "Our
+process" alone does not mean this: I have many. Do it unasked when my message runs to about 300 words or
+holds several separate things to do. I never need the skill's name.
 
 ## Bringing up what we already have
 <!-- rule: bring-up | surfaces: code | match: whether a kept skill or one already installed covers; say so before starting, in one line -->
