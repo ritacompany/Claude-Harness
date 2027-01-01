@@ -12,7 +12,7 @@ explain this process, or remember a phrase for it. It runs on every message, at 
 | --- | --- | --- |
 | Quiet | One or two things | Account for each one before replying. No list, no mention. Do not use this skill. |
 | Quick list | Three or more things, or about 150 words | Steps 1 and 2 with the list in a temporary folder outside the repo, then the work, then `A check` once every row is done. No fresh reader. Answer each ask in the reply; do not show the list apart from it. |
-| Full check | A large build, work split across chats or his asking for it | Every step below, with the list kept |
+| Full check | A large build, work split across chats however small, or his asking for it | Every step below, with the list kept |
 
 Go up a size when in doubt about what he meant or when a quick list grows past about eight asks. Later
 messages on the same work go onto the same list with `A add`, never a new one.
@@ -63,6 +63,7 @@ question at most. For a small job, fold this into the final reply.
 ## 5. Split it, when it needs splitting
 
 One chat leads: it holds the list and does not hand that over. Split only when parts can run apart.
+Write the list first, then the briefs; no chat, session or agent starts on a brief without his exact words.
 For each chat or agent, `A brief <ASKS.md> A1,A4` prints its asks with his exact words; add the files to
 read and what to leave alone, then run `A brief-check <ASKS.md> <brief file>`. Every ask has one owner.
 Mark the rows handed, with the chat's name. What comes back is checked against his words before a row

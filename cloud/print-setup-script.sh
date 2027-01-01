@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Prints a setup script for a cloud environment. At each session start it fetches the current
-# CLAUDE.md from this public repo, so cloud sessions never run on a stale pasted copy. It tries the
+# Prints a setup script for a cloud environment. It fetches CLAUDE.md from this public repo when the
+# environment is built. The environment is then saved and reused for about two days, so a new chat can
+# run on a copy that old; saving any change to the setup script rebuilds it at once. It tries the
 # raw file first and a shallow git clone second; if both fail, the session starts without the
 # personal layer and the setup log says so. No copy is embedded, which keeps the script short enough
 # for the environment settings and means there is nothing to repaste when CLAUDE.md changes.
