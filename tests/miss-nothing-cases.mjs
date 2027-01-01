@@ -2,7 +2,7 @@
 import fs from "node:fs"; import os from "node:os"; import path from "node:path";
 import { spawnSync } from "node:child_process"; import { fileURLToPath } from "node:url";
 import { pieces, toSource, hisMessages, check, parse, rowHash, listHash, brief, briefFaults, MAX } from "../skills/miss-nothing/scripts/asks.mjs";
-import { wants } from "../hooks/miss-nothing.mjs";
+import { size } from "../hooks/miss-nothing.mjs";
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const ok = (n, v) => { if (!v) { bad++; console.log("FAIL ", n); } };
 const W = (t) => t.match(/\S+/g).join(" ");
@@ -74,8 +74,15 @@ fs.rmSync(t, { recursive: true });
 
 // The hook: his own ways of saying it, and none on ordinary messages
 for (const p of ["miss nothing", "make sure nothing is missed", "go through my message and make sure nothing gets missed", "please don't miss anything", "make a detailed list of everything I said",
-  "you know what to do", "and like you know what to do ok", "did you get everything?", "you know our process", "and like you know our process for checking this", "do the usual checks", "run our usual process", "go through my messages", "make sure you don’t forget anything", dictated.repeat(4)]) ok("starts: " + p.slice(0, 60), wants(p));
-for (const p of ["fix the padding on section 2", "the image is missing on mobile", "nothing works on this page", "go through the design and check the spacing", "list all the colours", "write a page about our process", "the checkout process is slow", "", "<task-notification>nothing was missed</task-notification>",
-  `fix this <pasted_content id="1">${"word ".repeat(400)} miss nothing</pasted_content>`]) ok("quiet: " + p.slice(0, 60), !wants(p));
+  "you know what to do", "and like you know what to do ok", "did you get everything?", "use our checklist", "fix all that and do the checklist", "checklist", "and like do our checklist", "use our process like you know the whole thing with the checks, making a list", "go through my messages", "make sure you don’t forget anything", dictated.repeat(2)]) ok("starts: " + p.slice(0, 60), size(p) === "list");
+for (const p of ["fix the padding on section 2", "the image is missing on mobile", "nothing works on this page", "go through the design and check the spacing", "list all the colours", "write a page about our process", "use our process", "follow our design process", "do the usual checks", "design a checklist screen", "follow our QA checklist", "use the checklist component", "the checkout process is slow", "", "<task-notification>nothing was missed</task-notification>",
+  `fix this <pasted_content id="1">${"word ".repeat(400)} miss nothing</pasted_content>`]) ok("no list: " + p.slice(0, 60), size(p) !== "list");
+for (const p of ["yes", "k", "merge it", "", "<task-notification>a long notice about some finished work here</task-notification>"]) ok("silent: " + p.slice(0, 40), size(p) === "");
+ok("an ordinary message gets the quiet check", size("fix the padding on section 2 please") === "quiet");
+const hook = (p) => { const r = spawnSync(process.execPath, [path.join(root, "hooks/miss-nothing.mjs")], { input: p, encoding: "utf8" }); return r.status ? "crashed" : r.stdout && JSON.parse(r.stdout).hookSpecificOutput.additionalContext; };
+const quiet = hook('{"prompt":"fix the padding on section 2 please"}'), list = hook('{"prompt":"use our checklist"}');
+ok("the quiet check carries the opening only", /account for each thing/.test(quiet) && !/quick list/.test(quiet));
+ok("the list brings every size", /account for each thing/.test(list) && /quick list/.test(list) && /fresh reader/.test(list));
+ok("broken input never blocks a message", hook("not json") === "");
 if (bad) process.exit(1);
 console.log("MISS NOTHING OK");

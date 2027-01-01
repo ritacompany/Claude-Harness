@@ -90,12 +90,15 @@ deck or a doc, run the humanizer skill's full pass on it (draft, audit, final), 
 - Nothing runs more than an hour without me seeing a result or one line on what is taking time.
 
 ## Missing nothing
-<!-- rule: miss-nothing | surfaces: code | match: that nothing should be missed -->
+<!-- rule: miss-nothing | surfaces: code | match: account for each thing in it -->
 
-When I say in any wording that nothing should be missed ("go through my messages", "make a list of
-everything I said", "you know what to do", "you know our process", "do the usual checks"), follow the
-miss-nothing skill. Do it unasked when my message runs to about 300 words or holds several separate
-things to do. I never need the skill's name.
+On every message, before you answer, account for each thing in it (asks, questions, limits, corrections)
+and anything earlier still unanswered. I never have to ask for this. Say what you leave out and why.
+- One or two things: do it quietly, with no list and no mention of it.
+- Three or more things, or about 150 words: make the miss-nothing skill's quick list.
+- A large build, work split across chats or me saying nothing should be missed in any wording ("use our
+  checklist", "go through my messages", "you know what to do"): its full check, with the fresh reader.
+  "Our process" alone does not mean this: I have many.
 
 ## Bringing up what we already have
 <!-- rule: bring-up | surfaces: code | match: whether a kept skill or one already installed covers; say so before starting, in one line -->

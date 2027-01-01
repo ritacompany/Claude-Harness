@@ -1,12 +1,21 @@
 ---
 name: miss-nothing
-description: Turns his long or dictated messages into a complete list of asks, checked against his exact words, splits it between chats when needed and has a fresh agent confirm nothing was missed. Use when he says it in any wording, such as miss nothing, make sure nothing is missed, don't miss anything, go through my messages, make a list of everything I said, did you get everything, you know what to do, you know our process or do the usual checks; and without being asked when a message runs to about 300 words or holds several separate things to do. Not for one small fix or a single question.
+description: Turns his long or dictated messages into a complete list of asks, checked against his exact words, splits it between chats when needed and has a fresh agent confirm nothing was missed. Use when he says it in any wording, such as miss nothing, make sure nothing is missed, don't miss anything, go through my messages, make a list of everything I said, did you get everything, you know what to do or use our checklist; and without being asked on any message with three or more separate things in it or about 150 words. Not for "our process" said alone, which may mean any of his processes. A message with one or two things needs no list.
 ---
 
 # Miss nothing
 
 He talks through many things at once, often dictated with no full stops. He should never have to
-explain this process, or remember a phrase for it. Any wording that means it is enough.
+explain this process, or remember a phrase for it. It runs on every message, at the size it needs:
+
+| Size | When | What to do |
+| --- | --- | --- |
+| Quiet | One or two things | Account for each one before replying. No list, no mention. Do not use this skill. |
+| Quick list | Three or more things, or about 150 words | Steps 1 and 2 with the list in a temporary folder outside the repo, then the work, then `A check` once every row is done. No fresh reader. Answer each ask in the reply; do not show the list apart from it. |
+| Full check | A large build, work split across chats or his asking for it | Every step below, with the list kept |
+
+Go up a size when in doubt about what he meant or when a quick list grows past about eight asks. Later
+messages on the same work go onto the same list with `A add`, never a new one.
 
 `A` below is `node <this folder>/scripts/asks.mjs`. Run from the project folder.
 
@@ -30,7 +39,8 @@ One row per separate thing he wants, in `ASKS.md`:
 
 - Keep his wording in "His ask, short". "What it means" is your reading, in plain words.
 - One piece can hold two asks: give it two rows. A question, a worry, a limit ("don't touch X"), a
-  preference, a doubt about how something works, a skill he names and a "just confirm" are all asks. A correction replaces the ask it corrects: say so.
+  preference, a doubt about how something works, a skill he names and a "just confirm" are all asks. A
+  correction replaces the ask it corrects: say so.
 - Only thinking aloud and repeats go on a line such as `Context: S4, S9 (why he is asking, no request)`.
 - Status is open, done, handed or his (only he can decide).
 
