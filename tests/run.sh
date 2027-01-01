@@ -32,6 +32,7 @@ cmd_assess=$(node -e 'const s=require(process.argv[1]);console.log((s.hooks.User
 check "sending something to judge brings its rule, as installed" 'echo "{\"prompt\":\"how about this skill https://example.com\"}" | bash -c "$cmd_assess" | grep -q "never the verdict"'
 cmd_miss=$(node -e 'const s=require(process.argv[1]);console.log((s.hooks.UserPromptSubmit.flatMap(e=>e.hooks).find(h=>/miss-nothing/.test(h.command))||{}).command||"false")' "$S")
 check "asking that nothing be missed brings its rule, as installed" 'echo "{\"prompt\":\"make sure nothing gets missed\"}" | bash -c "$cmd_miss" | grep -q "miss-nothing skill"'
+check "every ordinary message brings the quiet check, as installed" 'echo "{\"prompt\":\"fix the padding on section 2 please\"}" | bash -c "$cmd_miss" | grep -q "account for each thing"'
 check "the asks judge and the miss nothing skill are linked" '[ -L "$t/.claude/agents/asks-judge.md" ] && [ -L "$t/.claude/skills/miss-nothing" ]'
 check "an ordinary message brings nothing" '[ -z "$(echo "{\"prompt\":\"fix the padding\"}" | bash -c "$cmd_assess")" ]'
 check "settings were backed up first" 'ls "$t/.claude/" | grep -q "settings.json.before-harness-"'
