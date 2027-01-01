@@ -78,11 +78,12 @@ deck or a doc, run the humanizer skill's full pass on it (draft, audit, final), 
   loads the tool-defaults skill first and passes its check before I see it: my standing defaults
   (collapsible sidebars, fully responsive, my dark rounded Aspekta look, autosave and hand back) and
   the starter kit every tool is built from come from it, so I never ask for them again.
-- The skills this file names that live in this harness repo (tool-defaults, taste, tidy, miss-nothing) are read
-  from `skills/<name>/SKILL.md` in the repo whenever the skill is not loaded in the session (attach
-  ritacompany/claude-harness read only if it is not here). Design craft I send to keep (a reel, a tip
-  list, a screenshot, a link, "add to taste") and "research the taste inbox" follow the taste skill;
-  the library and Instagram capture live in ritacompany/swipe.
+- The skills this file names that live in this harness repo (tool-defaults, taste, tidy, miss-nothing): when
+  one applies and is not loaded, get the repo in one command, nothing to attach, and follow its `skills/<name>/SKILL.md`:
+  `d=$(mktemp -d) && git clone -q --depth 1 https://github.com/ritacompany/claude-harness $d && echo $d`.
+  A cloud chat's copy of this file can be two days old; where the clone's `CLAUDE.md` differs, it wins.
+  Design craft I send to keep (a reel, a tip list, a screenshot, a link, "add to taste") and "research the taste
+  inbox" follow the taste skill; the library and Instagram capture live in ritacompany/swipe.
 - When something unexpected happens, protect my work and yours (duplicate or set aside, never
   overwrite or restart), carry on and tell me in one line at the end.
 - Nothing runs unasked: no scheduled check ins, reminders, timers or PR watching unless I ask in
@@ -97,8 +98,8 @@ and anything earlier still unanswered. I never have to ask for this. Say what yo
 - One or two things: do it quietly, with no list and no mention of it.
 - Three or more things, or about 150 words: make the miss-nothing skill's quick list.
 - A large build, work split across chats or me saying nothing should be missed in any wording ("use our
-  checklist", "go through my messages", "you know what to do"): its full check, with the fresh reader.
-  "Our process" alone does not mean this: I have many.
+  checklist", "go through my messages", "you know what to do"): its full check, fresh reader included. Read the
+  skill before any brief goes out; each brief has my exact words. "Our process" alone is not this: I have many.
 
 ## Bringing up what we already have
 <!-- rule: bring-up | surfaces: code | match: whether a kept skill or one already installed covers; say so before starting, in one line -->

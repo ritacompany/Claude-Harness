@@ -29,7 +29,7 @@ checks, replay set and product facts in its own repo).
 | `templates/lever-scorecard.md` | The ten lever review, for any project's agent setup |
 | `kit/` | The project kit: goes into each project repo so it runs in every chat, cloud included. Files his words verbatim per workstream, hands the model the card for that kind of work (writing, story, build, design, research), its sources and his words before the first change, and holds a brief to another agent that lacks his words. See `kit/README.md` |
 | `install.sh` | Puts all of the above in place on a computer |
-| `cloud/print-setup-script.sh` | Prints the setup script that fetches the current `CLAUDE.md` into cloud sessions at each start |
+| `cloud/print-setup-script.sh` | Prints the setup script that fetches `CLAUDE.md` into cloud sessions; the copy can be about two days old |
 | `tests/` | Tests for the install, the guard, the turn check, the self update, the cloud setup and the tidy inventory |
 
 ## Where each piece reaches
@@ -117,9 +117,12 @@ On each of the two accounts:
 ## Set up cloud environments
 
 Run `./cloud/print-setup-script.sh` and paste what it prints into the environment's setup script,
-at claude.ai/code under the environment's settings, once per environment. At each session start it
-fetches the current `CLAUDE.md` from this public repo's main branch (the raw file first, a shallow
-clone second), so a change reaches cloud sessions once it is merged and there is nothing to repaste.
+at claude.ai/code under the environment's settings, once per environment. It fetches
+`CLAUDE.md` from this public repo's main branch (the raw file first, a shallow clone second), and there
+is nothing to repaste. Claude Code saves the built environment and reuses it for about two days, so a
+merged change reaches new cloud chats when that saved copy expires, or at once after any edit to the
+setup script (seen 1 Jan 2027: a new chat ran on rules two merges old). `CLAUDE.md` therefore tells a
+chat that needs a harness skill to clone this repo, which also brings the newest rules.
 If both routes fail, the session starts without the personal layer and its setup log says so.
 
 ## Keeping the rules clean
