@@ -15,8 +15,9 @@ const ways = [
   /\b(list|checklist|inventory)\b.{0,30}\b(everything|all|every thing|each thing)\b.{0,20}\bi('ve| have)? (said|asked|sent|mentioned|told|wanted)\b/i,
   /\b(did|do|have|make sure|sure) you (get|got|have|catch|caught|cover|covered) (everything|all of (it|that|this))\b/i,
   /\byou know what to do\b/i,
-  /\b(you know|follow|use|do|run|apply|go with|same as|with) (our|my) (\w+ )?(process|checks?|checklist|routine)\b/i,
-  /\b(do|run|follow|use) the usual( (process|checks?|checklist|routine))?\b/i,
+  /\b(use|do|run|make|follow|apply|with|know|and) (our|my) checklist\b|\b(use|do|run) the checklist[.!]?$|^(our |the )?checklist[.!]?$/i,
+  // "Our process" alone is too wide: he has many. It counts only when he also names the list or the checks.
+  /\bour (\w+ )?process\b.{0,80}\b(a list|the list|checklist|the checks|missed)\b|\bwhole thing with the (checks|list|checklist)\b/i,
 ];
 export function wants(prompt) {
   const raw = String(prompt || "").trim();
