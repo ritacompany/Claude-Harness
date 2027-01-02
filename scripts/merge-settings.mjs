@@ -27,6 +27,8 @@ const ours = {
     { matcher: "mcp__.*[Ff][Ll][Oo][Rr][Aa].*", hooks: [{ type: "command", command: `node ${H}/flora-gate/hooks/flora-gate.mjs" || exit 2`, timeout: 10, onFailure: "block" }] },
     { matcher: "Bash|WebFetch|mcp__apps__call_widget_tool", hooks: [{ type: "command", command: `node ${H}/flora-gate/hooks/flora-gate.mjs"`, timeout: 10 }] },
   ],
+  // Reading a file in a project's workstream brings its card before any change is composed.
+  PostToolUse: [{ matcher: "Read", hooks: [{ type: "command", command: `node ${H}/plugin/hooks/kit-relay.mjs" read`, timeout: 10 }] }],
   SessionStart: [{ matcher: "startup", hooks: [{ type: "command", command: `bash ${H}/hooks/auto-update.sh"` }] }],
   Stop: [{ hooks: [
     { type: "command", command: `node ${H}/hooks/turn-check.mjs"` },

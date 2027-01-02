@@ -1,8 +1,14 @@
-// PreToolUse on Write, Edit, MultiEdit and NotebookEdit. Before the first change to a workstream's
-// files in a chat, and again whenever he has said something new about it, this hands the model
-// the workstream's card, its sources and his words, and holds the change until the sources named
-// read_first have been opened in this chat. It is delivery at the moment of making, not a check
-// afterwards: the change goes through as soon as the model has what it needs.
+// The first change to a workstream's files in a chat happens with the workstream's card, its sources
+// and his words in view, and again whenever he has said something new about it.
+//
+// Two hook events, one rule:
+//   PostToolUse on Read: reading a file in a workstream (or one of its read_first sources) delivers the
+//     card and his words right then, alongside the read, before any change is composed. Never blocks.
+//   PreToolUse on Write, Edit, MultiEdit and NotebookEdit: the backstop. A change goes through once the
+//     card and his words have been delivered for what he has said so far and the sources named
+//     read_first have been opened in this chat. Otherwise it is held with a short note saying which
+//     read brings them, so a big write is not composed twice and the hold does not resend the card.
+// (19 Dec: the card used to arrive inside the hold, so a 20,000 character write went out three times.)
 // It never blocks the same workstream more than BLOCK_CAP times in a chat.
 import { readInput, projectDir, loadConfig, rel, workstreamForFile, loadState, saveState, filesSeen, wasRead, modeCard, renderWords, fingerprint, log, BLOCK_CAP, readEntries, appendEntry, wordsFile, typedMessages, workstreamsInText, paths } from "../lib/core.mjs";
 import fs from "node:fs";
@@ -13,7 +19,8 @@ const proj = projectDir(input);
 const cfg = loadConfig(proj);
 const ti = input.tool_input || {};
 const target = rel(proj, ti.file_path || ti.notebook_path || "");
-const w = workstreamForFile(cfg, target);
+const isRead = input.tool_name === "Read" || input.hook_event_name === "PostToolUse";
+const w = workstreamForFile(cfg, target) || (isRead ? cfg.workstreams.find(x => (x.read_first || []).includes(target)) : null);
 if (!w) process.exit(0);
 
 const session = String(input.session_id || "unknown").slice(0, 12);
@@ -30,13 +37,49 @@ const st = loadState(proj, session);
     filedHere.add(t);
   }
 }
+// Words he gave this chat before it touched any workstream belong to the work it touches first.
+{
+  const unfiled = readEntries(wordsFile(proj, "_unfiled")).filter(e => e.session === session);
+  const filed = readEntries(wordsFile(proj, w.name));
+  for (const e of unfiled) if (!filed.some(f => f.session === session && f.text === e.text)) appendEntry(wordsFile(proj, w.name), session, e.text, e.ts);
+}
 const fp = fingerprint(proj, w, session);
 const seen = filesSeen(input.transcript_path, proj);
 const readFirst = (w.read_first || []).filter(f => fs.existsSync(path.join(proj, f)));
 const missing = seen.readable ? readFirst.filter(f => !wasRead(f, seen)) : [];
+const elsewhere = process.env.KIT_OPENED && path.resolve(process.env.KIT_OPENED) !== path.resolve(proj);
+const show = f => elsewhere ? path.join(proj, f) : f;
+const cardFile = rel(proj, path.join(paths(proj).modes, w.mode + ".md"));
+const wordsRel = rel(proj, wordsFile(proj, w.name));
+const first = !(w.name in st.delivered);
 
-if (st.delivered[w.name] === fp && !missing.length) {
-  if (st.active !== w.name) { st.active = w.name; saveState(proj, session, st); }
+if (isRead) {
+  if (st.delivered[w.name] === fp) process.exit(0);
+  st.delivered[w.name] = fp; st.active = w.name;
+  saveState(proj, session, st);
+  const unread = missing.filter(f => f !== target);
+  log(proj, { hook: "first-touch", session, ws: w.name, outcome: "delivered", first, missing: unread, target });
+  const msg = [
+    first ? `${target} belongs to ${w.name}. Before changing anything there, take this in.` : `He has said something new about ${w.name}. Take it in before the next change.`,
+    "",
+    `Kind of work: ${w.mode}`,
+    modeCard(proj, w.mode),
+    "",
+    w.notes ? `About this workstream: ${w.notes}\n` : "",
+    readFirst.length ? "Read before making anything here:\n" + readFirst.map(f => `- ${show(f)}${unread.includes(f) ? "  (not opened in this chat yet)" : ""}`).join("\n") + "\n" : "",
+    renderWords(proj, w, session),
+    "",
+    "Anything you hand to another agent for this work carries his words from this chat verbatim, the words file " + show(wordsRel) + " and the sources to read first.",
+  ].filter(s => s !== "").join("\n");
+  process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: msg } }));
+  process.exit(0);
+}
+
+// The change. Delivered by a read or at his prompt, or the card and words files opened directly.
+const delivered = st.delivered[w.name] === fp
+  || (seen.readable && wasRead(cardFile, seen) && (!fs.existsSync(wordsFile(proj, w.name)) || wasRead(wordsRel, seen)));
+if (delivered && !missing.length) {
+  if (st.delivered[w.name] !== fp || st.active !== w.name) { st.delivered[w.name] = fp; st.active = w.name; saveState(proj, session, st); }
   process.exit(0);
 }
 const key = w.name;
@@ -47,30 +90,18 @@ if (st.blocks[key] > BLOCK_CAP) {
   process.stderr.write(`kit: let the change to ${target} through after ${BLOCK_CAP} holds; still unread: ${missing.join(", ") || "none"}\n`);
   process.exit(0);
 }
-const first = !(w.name in st.delivered);
-// Words he gave this chat before it touched any workstream belong to the work it touches first.
-const unfiled = readEntries(wordsFile(proj, "_unfiled")).filter(e => e.session === session);
-const filed = readEntries(wordsFile(proj, w.name));
-for (const e of unfiled) if (!filed.some(f => f.session === session && f.text === e.text)) appendEntry(wordsFile(proj, w.name), session, e.text, e.ts);
-st.delivered[w.name] = fp; st.active = w.name;
+st.active = w.name;
 saveState(proj, session, st);
-log(proj, { hook: "first-touch", session, ws: w.name, outcome: "held", first, missing, target });
+log(proj, { hook: "first-touch", session, ws: w.name, outcome: "held", first, delivered, missing, target });
 
-// A chat opened in another folder (see hooks/kit-relay.mjs) gets full paths it can open.
-const elsewhere = process.env.KIT_OPENED && path.resolve(process.env.KIT_OPENED) !== path.resolve(proj);
-const show = f => elsewhere ? path.join(proj, f) : f;
-const msg = [
-  first ? `Held: this is the first change to ${w.name} in this chat. Make it with the following in mind, then make the change again.`
-        : `Held: he has said something new about ${w.name} since you last saw it, or its sources are still unread. Take it in, then make the change again.`,
-  "",
-  `Kind of work: ${w.mode}`,
-  modeCard(proj, w.mode),
-  "",
-  w.notes ? `About this workstream: ${w.notes}\n` : "",
-  readFirst.length ? "Read before making anything here:\n" + readFirst.map(f => `- ${show(f)}${missing.includes(f) ? "  (not opened in this chat yet)" : ""}`).join("\n") + "\n" : "",
-  renderWords(proj, w, session),
-  "",
-  "Anything you hand to another agent for this work carries his words above verbatim, the words file " + show(".claude/harness/words/" + w.name + ".md") + " and the sources to read first.",
-].filter(s => s !== "").join("\n");
-process.stderr.write(msg + "\n");
+// Short on purpose: the card and words come with a read, never inside the hold.
+const lines = [];
+if (!delivered) {
+  const via = fs.existsSync(path.join(proj, target)) ? target : (missing[0] || readFirst[0] || `${cardFile} and ${wordsRel}`);
+  lines.push(first
+    ? `Held: the first change to ${w.name} in this chat comes after its card and his words. Read ${show(via)} with the Read tool; they arrive with that read. Then make the change.`
+    : `Held: he has said something new about ${w.name}. Read ${show(via)} with the Read tool; his new words arrive with that read. Then make the change.`);
+}
+if (missing.length) lines.push(`Read first, not opened in this chat yet: ${missing.map(show).join(", ")}.`);
+process.stderr.write(lines.join("\n") + "\n");
 process.exit(2);

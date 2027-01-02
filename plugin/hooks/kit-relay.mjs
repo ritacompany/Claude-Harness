@@ -2,7 +2,7 @@
 // only when Claude is opened in that project's folder. When a chat is opened somewhere else (the
 // home folder, a parent folder, another repo) and works on a project that carries the kit, this
 // runs that project's kit hook for it, so his words and the card still arrive.
-//   node kit-relay.mjs prompt|touch|brief      (reads the hook's input on stdin)
+//   node kit-relay.mjs prompt|touch|read|brief (reads the hook's input on stdin)
 // It does nothing when the chat was opened in the kit's own project (the repo's hooks run there),
 // or when no kit is found. It never fails a turn on its own account.
 import fs from "node:fs";
@@ -37,7 +37,7 @@ function remember(root) {
 }
 
 let root = null;
-if (kind === "touch") {
+if (kind === "touch" || kind === "read") {
   const f = (input.tool_input || {}).file_path || (input.tool_input || {}).notebook_path;
   if (f) root = kitRoot(path.dirname(path.resolve(opened, f)));
 } else {
@@ -46,7 +46,7 @@ if (kind === "touch") {
 if (!root || path.resolve(root) === opened) process.exit(0);
 if (kind === "touch") remember(root);
 
-const hook = { prompt: "words.mjs", touch: "first-touch.mjs", brief: "brief.mjs" }[kind];
+const hook = { prompt: "words.mjs", touch: "first-touch.mjs", read: "first-touch.mjs", brief: "brief.mjs" }[kind];
 const file = path.join(root, ".claude", "harness", "hooks", hook || "");
 if (!hook || !fs.existsSync(file)) process.exit(0);
 const r = spawnSync(process.execPath, [file], { input: raw, encoding: "utf8", env: { ...process.env, CLAUDE_PROJECT_DIR: root, KIT_OPENED: opened }, timeout: 9000 });
