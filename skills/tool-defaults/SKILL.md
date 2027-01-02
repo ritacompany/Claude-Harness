@@ -157,9 +157,11 @@ the content area; the chrome around it stays the starter's.
   whole page or a redesigned screen to show one part. (E2771, E2874, E2875, E2927)
 - Keep one current version of each tool at one link and say which it is.
   (E1469, E1708, E2040, E2646, E2879, E2258)
-- Give every new tool a card in his Toolbox, the one page where he finds all of them, as soon as it has a link,
+- Give every new standalone tool a card in his Toolbox, the one page where he finds the tools he has had built, as soon as it has a link,
   and update its card when the tool moves to a new version: `tools/toolbox/README.md` in ritacompany/swipe has the
   steps. A tool with no card is a tool he loses. (Chadwick, 1 Jan 2027: "I hate that they get lost".)
+  A feature of something he already has, such as the Swipe editor, is built into that thing and gets no card and no page of
+  its own. When he names where it goes, build it there. (2 Jan 2027: "It's not for things like this".)
 - Design exploration happens on a canvas or page in Claude Code; his pick, and work he asks for
   there, goes where he names (Figma or Framer).
   (E1096, E1408, E1444, E2147, E1979, E2158, E1526, E2191, E2200, E2310)
