@@ -30,3 +30,9 @@ Why it went: his ask on 24 Nov to stop chats stopping at a token limit.
 Text: The lead hands over at each stop ("park") and whenever it has run long.
 Lived in: CLAUDE.md, Handoffs (now: "The lead hands over at each stop ("park"), never because the chat has grown long.")
 Why it went: his ask on 24 Nov to stop chats stopping at a token limit.
+
+## 2026-12-29 flora-dollar-quote
+
+Text: Any generation also needs a dollar quote and my yes first.
+Lived in: CLAUDE.md, FLORA (now: say how many pictures and which model, get my yes, no dollar amounts)
+Why it went: his ask on 29 Dec: "stop like doing the money amount here because I'm not buying them like per generation like this, so it doesn't really make sense, it's not useful unless we got to that."

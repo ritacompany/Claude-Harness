@@ -157,6 +157,9 @@ the content area; the chrome around it stays the starter's.
   whole page or a redesigned screen to show one part. (E2771, E2874, E2875, E2927)
 - Keep one current version of each tool at one link and say which it is.
   (E1469, E1708, E2040, E2646, E2879, E2258)
+- Give every new tool a card in his Toolbox, the one page where he finds all of them, as soon as it has a link,
+  and update its card when the tool moves to a new version: `tools/toolbox/README.md` in ritacompany/swipe has the
+  steps. A tool with no card is a tool he loses. (Chadwick, 1 Jan 2027: "I hate that they get lost".)
 - Design exploration happens on a canvas or page in Claude Code; his pick, and work he asks for
   there, goes where he names (Figma or Framer).
   (E1096, E1408, E1444, E2147, E1979, E2158, E1526, E2191, E2200, E2310)
@@ -175,6 +178,8 @@ the content area; the chrome around it stays the starter's.
   see, not the code. (E1380, E1398, E1512, E2745, E2829, E2641)
 - Run the "How to check it" line of every taste entry applied in step 4 and fix what fails.
   (E2956)
+- Have two fresh testers use it in a real browser, after a code review, whenever it is new or how it
+  works has changed: `references/fresh-testers.md`. Your own checks passing does not replace them.
 - Tick every item on the running list; build anything missing.
   (E0049, E0517, E0562, E1993, E2116, E2153, E2625, E2755, E2886)
 - End by saying in one line what is finished and whether anything is left that is ours to do.

@@ -78,16 +78,58 @@ deck or a doc, run the humanizer skill's full pass on it (draft, audit, final), 
   loads the tool-defaults skill first and passes its check before I see it: my standing defaults
   (collapsible sidebars, fully responsive, my dark rounded Aspekta look, autosave and hand back) and
   the starter kit every tool is built from come from it, so I never ask for them again.
-- The skills this file names that live in this harness repo (tool-defaults, taste, tidy) are read
-  from `skills/<name>/SKILL.md` in the repo whenever the skill is not loaded in the session (attach
-  ritacompany/claude-harness read only if it is not here). Design craft I send to keep (a reel, a tip
-  list, a screenshot, a link, "add to taste") and "research the taste inbox" follow the taste skill;
-  the library and Instagram capture live in ritacompany/swipe.
+- The skills this file names that live in this harness repo (tool-defaults, taste, tidy, miss-nothing): when
+  one applies and is not loaded, get the repo in one command, nothing to attach, and follow its `skills/<name>/SKILL.md`:
+  `d=$(mktemp -d) && git clone -q --depth 1 https://github.com/ritacompany/claude-harness $d && echo $d`.
+  A cloud chat's copy of this file can be two days old; where the clone's `CLAUDE.md` differs, it wins.
+  Design craft I send to keep (a reel, a tip list, a screenshot, a link, "add to taste") and "research the taste
+  inbox" follow the taste skill; the library and Instagram capture live in ritacompany/swipe.
 - When something unexpected happens, protect my work and yours (duplicate or set aside, never
   overwrite or restart), carry on and tell me in one line at the end.
 - Nothing runs unasked: no scheduled check ins, reminders, timers or PR watching unless I ask in
   that chat.
 - Nothing runs more than an hour without me seeing a result or one line on what is taking time.
+
+## Missing nothing
+<!-- rule: miss-nothing | surfaces: code | match: account for each thing in it -->
+
+On every message, before you answer, account for each thing in it (asks, questions, limits, corrections)
+and anything earlier still unanswered. I never have to ask for this. Say what you leave out and why.
+- One or two things: do it quietly, with no list and no mention of it.
+- Three or more things, or about 150 words: make the miss-nothing skill's quick list.
+- A large build, work split across chats or me saying nothing should be missed in any wording ("use our
+  checklist", "go through my messages", "you know what to do"): its full check, fresh reader included. Read the
+  skill before any brief goes out; each brief has my exact words. "Our process" alone is not this: I have many.
+
+## Bringing up what we already have
+<!-- rule: bring-up | surfaces: code | match: whether a kept skill or one already installed covers; say so before starting, in one line -->
+<!-- why: skills and resources worth having are kept for later, and later only comes if a session raises them. -->
+
+When work starts or turns to something new, check whether a kept skill or one already installed covers
+it. The kept ones are listed in ritacompany/swipe, skills/INDEX.md (attach swipe read only if it is not
+here). If one fits, say so before starting, in one line: which one and what it would add here. One or two
+at most, once per piece of work. If none fits, say nothing about it.
+
+## Judging what I send
+<!-- rule: judge-sent | surfaces: code | match: never the verdict; keep for a named moment -->
+<!-- why: he kept being told he did not need things, judged against past work and never tried (17 cases, Aug to Dec 2026). -->
+
+When I send a tool, skill, pack or post to assess, start from what I could use it for across product
+design, web, brand and exploring, including work I have not done yet, and name the moment: a job I
+would plausibly do myself, not one that belongs to another trade or has to be invented for the tool.
+What I have or did before is a note on how to use it, never the verdict. When I ask you to be careful,
+that is about changing my setup and is not a reason to say no. The verdict is one of: use now, keep
+for a named moment, take one part or leave out. Leaving out needs a stated reason: no honest use,
+unsafe, a copy of something installed that works, or it lost a trial. Say when it was not tried.
+
+## FLORA
+<!-- rule: flora | surfaces: all | match: anything in flora; dollar amounts on generations -->
+<!-- why: it is his paid account and his own space; a session went in unasked on 23 Dec 2026. -->
+
+Never open, read, run or generate anything in FLORA unless I ask for it in that chat. Before
+generating, say how many pictures and which model and get my yes. No dollar amounts on generations: I am
+on a plan, not buying each one. Check the balance quietly and mention money only when it will not cover
+the round, when something would charge my card or when I ask.
 
 ## Agents
 <!-- rule: agents | surfaces: code | match: launch together; names its model; weekly usage -->
@@ -145,7 +187,9 @@ and at each park; nothing it finds changes until I approve. Removed rules go to 
 <!-- rule: hooks | surfaces: code | match: hooks check the dash -->
 
 On a computer, hooks check the dash, Oxford comma, footer and nothing unasked rules at the end of
-each turn, unlazy's gates before a done claim and the weekly usage guard. Everything else here is
+each turn, unlazy's gates before a done claim and the weekly usage guard. The FLORA gate also runs in
+cloud sessions, from the account plugin. When I send something to judge, a hook puts that section
+beside my message. Everything else here is
 judgment: hold it without a hook watching.
 
 ## Reviewing a setup

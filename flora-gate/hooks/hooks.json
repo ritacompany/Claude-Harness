@@ -1,0 +1,8 @@
+{
+ "hooks": {
+  "PreToolUse": [
+   { "matcher": "mcp__.*[Ff][Ll][Oo][Rr][Aa].*", "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/flora-gate.mjs\" || exit 2", "timeout": 10, "onFailure": "block" }] },
+   { "matcher": "Bash|WebFetch|mcp__apps__call_widget_tool", "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/flora-gate.mjs\"", "timeout": 10 }] }
+  ]
+ }
+}

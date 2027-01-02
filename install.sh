@@ -9,7 +9,7 @@
 #      and each agent in agents/ the same way
 #   4. adds the usage guard hooks and status line to settings.json, after a backup
 set -euo pipefail
-here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"  # -P: when run through the ~/.claude link, plain pwd would point that link at itself
 home="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 command -v node >/dev/null || { echo "install: node is needed (https://nodejs.org), nothing changed"; exit 1; }
 mkdir -p "$home/skills" "$home/state"

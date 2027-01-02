@@ -14,12 +14,14 @@ checks, replay set and product facts in its own repo).
 | `skills/humanizer` | Strips the signs of AI writing from copy (MIT) |
 | `skills/resource-sourcing` | Searches for an existing skill, plugin or tool before anything is built |
 | `skills/tool-defaults` | My standing defaults for every tool, board, canvas, editor, prototype, dashboard, deck or page built for me, written from 2,956 of my own quotes, with one short file per tool type, `starter/` (the look and behaviour every tool is built from: the Swipe library look in Aspekta, collapsing sides, autosave, send back) and `scripts/tool-check.mjs`, which loads a page at five widths and fails on sideways scroll, a sidebar that cannot collapse, inner scroll boxes, tiny text, a light page, unsaved controls, dashes and missing titles |
+| `skills/miss-nothing` | Copies his messages word for word, cuts dictation into short numbered pieces and fails until each one is held by an ask, then a fresh agent (`agents/asks-judge.md`) reads for anything missed. Runs on every message at the size it needs: a quiet check, a quick list or the full check with the fresh reader (`hooks/miss-nothing.mjs` on a computer, the rule in `CLAUDE.md` in the cloud) |
 | `skills/taste` | The taste skill. The library itself (researched design rules, techniques, terms and textures with my verdicts) lives in the private ritacompany/swipe, with the Instagram capture route and the layouts workstream |
 | `skills/tidy` | Reports duplicate, drifted and dead rules and overlapping skills without changing anything, then applies only the fixes I approve |
 | `retired.md`, `tidy-keep.txt` | Where removed rules wait two weeks before deletion, and the restatements kept on purpose |
 | `scripts/skill-zip.sh` | Zips skills as whole folders (tests left out) for upload to claude.ai: one by name, or all with no name |
 | `hooks/usage-guard.sh` | At 75% of the weekly limit it tells Claude to wrap up; at 85% it refuses to start agents or workflows |
 | `hooks/turn-check.mjs` | At the end of each turn, blocks a reply with a dash, an Oxford comma or no footer, and one that started a scheduled task, reminder or PR watch nobody asked for in that chat |
+| `flora-gate/` | Refuses every FLORA call until I ask for FLORA in that chat, then waits for my click. A plugin, so it also reaches cloud sessions; `install.sh` sets the same hook on a computer |
 | `hooks/unlazy-stop.sh` | Runs unlazy's own check, which refuses a done claim while gates are unmet |
 | `plugin/hooks/kit-relay.mjs` | On a computer, runs a project's kit hooks for a chat opened outside that project (home folder, parent folder, another repo), so his words and the card still arrive. Stands aside when the chat was opened in the project itself |
 | `hooks/auto-update.sh` | At session start, at most once an hour, pulls the latest harness in the background and reinstalls when it changed |
@@ -27,7 +29,7 @@ checks, replay set and product facts in its own repo).
 | `templates/lever-scorecard.md` | The ten lever review, for any project's agent setup |
 | `kit/` | The project kit: goes into each project repo so it runs in every chat, cloud included. Files his words verbatim per workstream, hands the model the card for that kind of work (writing, story, build, design, research), its sources and his words before the first change, and holds a brief to another agent that lacks his words. See `kit/README.md` |
 | `install.sh` | Puts all of the above in place on a computer |
-| `cloud/print-setup-script.sh` | Prints the setup script that fetches the current `CLAUDE.md` into cloud sessions at each start |
+| `cloud/print-setup-script.sh` | Prints the setup script that fetches `CLAUDE.md` into cloud sessions; the copy can be about two days old |
 | `tests/` | Tests for the install, the guard, the turn check, the self update, the cloud setup and the tidy inventory |
 
 ## Where each piece reaches
@@ -59,7 +61,12 @@ hook catches it, and plant clean replies (including two real false alarms) and c
 Written only: deciding, holding a position, plain words, checking before sending, handoffs and
 agents in one batch. These need judgment, so no script can hold them.
 
-In cloud sessions none of the personal hooks run. A project that needs these checks there keeps
+The FLORA gate (`flora-gate/`) is enforced on a computer by the install script, and in cloud sessions
+by the plugin once it is on that claude.ai account. It does not cover plain claude.ai chat, which runs
+no hooks: there, set FLORA's tools to need approval, or disconnect it, in the connector settings.
+`node tests/flora-gate-cases.mjs` plants each case and prints `FLORA GATE OK`.
+
+In cloud sessions none of the other personal hooks run. A project that needs these checks there keeps
 them in its own repo; Mondai does. When a project runs its own turn check or unlazy hook, the
 harness versions stand aside so nothing runs twice.
 
@@ -104,12 +111,18 @@ On each of the two accounts:
    account preferences. Do it again whenever a section marked `surfaces: all` in `CLAUDE.md`
    changes; `node scripts/build-preferences.mjs --check` says when.
 
+3. FLORA gate: save the `flora-gate/` folder as a plugin on the account and turn it on. It takes
+   effect in sessions started after that.
+
 ## Set up cloud environments
 
 Run `./cloud/print-setup-script.sh` and paste what it prints into the environment's setup script,
-at claude.ai/code under the environment's settings, once per environment. At each session start it
-fetches the current `CLAUDE.md` from this public repo's main branch (the raw file first, a shallow
-clone second), so a change reaches cloud sessions once it is merged and there is nothing to repaste.
+at claude.ai/code under the environment's settings, once per environment. It fetches
+`CLAUDE.md` from this public repo's main branch (the raw file first, a shallow clone second), and there
+is nothing to repaste. Claude Code saves the built environment and reuses it for about two days, so a
+merged change reaches new cloud chats when that saved copy expires, or at once after any edit to the
+setup script (seen 1 Jan 2027: a new chat ran on rules two merges old). `CLAUDE.md` therefore tells a
+chat that needs a harness skill to clone this repo, which also brings the newest rules.
 If both routes fail, the session starts without the personal layer and its setup log says so.
 
 ## Keeping the rules clean
@@ -141,6 +154,7 @@ prints `TURN CASES OK`. `bash tests/auto-update-test.sh` checks the self update 
 remote and prints `AUTO UPDATE OK`. `bash tests/cloud-setup-test.sh` runs the printed cloud setup
 script with a working and a failing fetch and prints `CLOUD SETUP OK`. `node tests/tidy-cases.mjs`
 plants each kind of mess for the tidy inventory and prints `TIDY CASES OK`.
+`node tests/miss-nothing-cases.mjs` plants lost words, vague rows and thin briefs and prints `MISS NOTHING OK`.
 `node scripts/build-preferences.mjs --check` fails when the preferences need rebuilding.
 
 ## Why we built it rather than adopting a base

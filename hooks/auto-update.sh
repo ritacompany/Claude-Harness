@@ -8,7 +8,7 @@
 # HARNESS_UPDATE_SYNC=1 runs it in the foreground (tests); HARNESS_UPDATE_EVERY sets the seconds.
 set -uo pipefail
 cat >/dev/null 2>&1 || true
-here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"  # -P: the real repo, so install.sh below never sees the linked path
 state="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/state"
 mkdir -p "$state" 2>/dev/null || exit 0
 stamp="$state/auto-update.stamp"
